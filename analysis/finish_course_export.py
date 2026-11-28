@@ -31,7 +31,7 @@ def main():
     assert candidate_specs() == plan['candidates']
     recovery = {'created_at_utc': pd.Timestamp.now(tz='UTC').isoformat(),
                 'reason': 'All final fits completed, but NumPy int64 tree metadata prevented JSON export.',
-                'initial_source_snapshot': 'analysis/course_comparison/training_source.py',
+                'initial_source_snapshot': 'analysis/model_comparison/training_source.py',
                 'initial_source_sha256': digest(archived),
                 'corrected_source_sha256': digest(ROOT / 'analysis/compare_course_models.py'),
                 'recovery_source_sha256': digest(ROOT / 'analysis/finish_course_export.py'),

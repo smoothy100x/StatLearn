@@ -3,7 +3,7 @@
 Python code, dataset and saved results for a statistical learning course project comparing classifiers on the UCI Gene Expression Cancer RNA-Seq dataset.
 
 - `analysis/compare_course_models.py` implements the course-model comparison, using `RidgeLDA` from `analysis/pilot.py`.
-- `analysis/course_comparison/summary.csv` and `report.md` summarize cross-validation and test results. The JSON files contain the saved configurations and detailed results.
+- `analysis/model_comparison/summary.csv` and `report.md` summarize cross-validation and test results. The JSON files contain the saved configurations and detailed results.
 - `analysis/robustness/` and `analysis/holdout/` contain earlier diagnostic and holdout results.
 - `analysis/split.json` records the train and test sample IDs.
 
@@ -18,4 +18,4 @@ gzip -dk TCGA-PANCAN-HiSeq/data.csv.gz
 python3 -m pip install numpy pandas scipy scikit-learn threadpoolctl
 ```
 
-The comparison script writes to `analysis/course_comparison/` and refuses to overwrite the saved plan and results. To rerun it, first move that directory elsewhere, then run `python3 analysis/compare_course_models.py` from the repository root. Some supplementary scripts require artifacts from earlier experiment stages.
+The comparison script writes to `analysis/model_comparison/` and refuses to overwrite the saved plan and results. To rerun it, first move that directory elsewhere, then run `python3 analysis/compare_course_models.py` from the repository root. Some supplementary scripts require artifacts from earlier experiment stages.

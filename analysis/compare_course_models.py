@@ -39,7 +39,7 @@ from threadpoolctl import threadpool_limits
 from pilot import RidgeLDA
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'analysis/course_comparison'
+OUT = ROOT / 'analysis/model_comparison'
 FAMILIES = [
     'PCA + ordinary LDA', 'Regularized LDA', 'PCA + QDA',
     'PCA + regularized QDA', 'k-nearest neighbors',
@@ -297,7 +297,7 @@ def render_report(results):
               'CPU was used because this session cannot initialize CUDA. The system identifies an RTX 3050 Laptop GPU and an NVIDIA driver, but no /dev/nvidia* devices are exposed to this terminal. No driver changes were attempted.', '',
               'One test error changes accuracy by 100/161 = approximately 0.62 percentage points. Macro-F1 gives each class equal weight. Near-perfect scores describe this collection and split; missing patient/batch metadata and the absence of an external cohort limit generalization claims. This is tumor-type classification, not cancer-versus-healthy detection.', '',
               '## Reproduce and verify', '',
-              'Run `python3 analysis/compare_course_models.py` only in a fresh output directory or after explicitly archiving the existing course_comparison artifacts; it refuses to overwrite a completed evaluation. Historical pilot and holdout artifacts are not modified.', '',
+              'Run `python3 analysis/compare_course_models.py` only in a fresh output directory or after explicitly archiving the existing model_comparison artifacts; it refuses to overwrite a completed evaluation. Historical pilot and holdout artifacts are not modified.', '',
               'Read-only verification: `python3 analysis/verify_course_comparison.py design`, `python3 analysis/verify_course_comparison.py metrics`, and `python3 analysis/verify_course_comparison.py report`. Full predictions, confusion matrices, per-class precision/recall/F1, warnings, source hashes, selection and model configurations are saved as JSON.', '']
     (OUT / 'report.md').write_text('\n'.join(lines))
     rows = []

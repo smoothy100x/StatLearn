@@ -21,7 +21,7 @@ from compare_course_models import (GaussianDiscriminant, KernelDensityClassifier
                                    VotingTreeEnsemble, representations)
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'analysis/course_comparison'
+OUT = ROOT / 'analysis/model_comparison'
 EXPECTED = ['PCA + ordinary LDA', 'Regularized LDA', 'PCA + QDA',
             'PCA + regularized QDA', 'k-nearest neighbors',
             'Kernel density classifier', 'Classification tree',
@@ -275,7 +275,7 @@ def verify_report():
         assert f"| {r['spec']['family']} | {r['correct']}/161 | {100*r['accuracy']:.2f}% | {r['macro_f1']:.4f} |" in handoff
     assert 'exposed holdout' in report
     assert 'hard majority voting' in report
-    assert 'analysis/course_comparison/report.md' in handoff
+    assert 'analysis/model_comparison/report.md' in handoff
     assert 'broader comparison of other course classifiers remains future work' not in handoff
     evidence = verify_references()
     print(json.dumps(evidence, sort_keys=True))
