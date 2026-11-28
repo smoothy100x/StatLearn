@@ -115,7 +115,7 @@ def verify_design():
             d = int(c['representation'][3:])
             for fold in plan['folds']:
                 assert d < labels.loc[fold['fit_ids']].value_counts().min()
-    # Positive control: the partition checker must reject a test ID in a fit fold.
+                                                                                  
     caught = False
     try:
         corrupted = plan['folds'][0]['fit_ids'][:-1] + [plan['test_ids'][0]]
@@ -170,7 +170,7 @@ def verify_metrics():
         check_record(record, plan['test_ids'], labels, plan['classes'])
     majority = labels.loc[plan['train_ids']].value_counts().idxmax()
     assert all(p['predicted'] == majority for p in result['results'][-1]['predictions'])
-    # Positive control: corrupted saved arithmetic must fail the same metric checker.
+                                                                                     
     bad = copy.deepcopy(result['results'][0])
     bad['accuracy'] = 0.123456
     caught = False
@@ -203,7 +203,7 @@ def verify_references():
     for lam in [0.0, .1, 10.0]:
         lda = GaussianDiscriminant(pooled=True, lam=lam).fit(X, y)
         reference = LinearDiscriminantAnalysis(solver='lsqr', covariance_estimator=MLECovariance(lam)).fit(X, y)
-        # Centering scores removes the common quadratic and log-determinant terms.
+                                                                                  
         ours = lda.decision_function(query)
         theirs = reference.decision_function(query)
         assert_allclose(ours - ours[:, :1], theirs - theirs[:, :1], atol=1e-10)
@@ -232,7 +232,7 @@ def verify_references():
         assert_allclose(kde.decision_function(query), reference, atol=1e-10)
         assert_array_equal(kde.predict(query), np.unique(y)[reference.argmax(axis=1)])
         cases += 1
-    # Artificial trees guarantee a majority decision and an alphabetical tie.
+                                                                             
     class FixedTree:
         def __init__(self, pred):
             self.pred = pred
@@ -244,7 +244,7 @@ def verify_references():
     ensemble.classes_ = np.array(['A', 'B', 'C'])
     ensemble.forest_ = Forest()
     assert_array_equal(ensemble.predict(np.zeros((3, 2))), ['A', 'B', 'A'])
-    # Evaluation canary: changing evaluation values cannot change fitted representations.
+                                                                                         
     fit = rng.normal(size=(128, 132))
     fit[:, -1] = 0
     evaluate = rng.normal(size=(12, 132))

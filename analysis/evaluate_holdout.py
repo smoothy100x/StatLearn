@@ -39,7 +39,7 @@ def normalize(value):
 
 
 def main():
-    # Do not silently re-run an exposed holdout or overwrite the evaluation record.
+                                                                                   
     assert not (OUT / 'results.json').exists(), 'Holdout already evaluated; inspect existing results.'
     split_path = ROOT / 'analysis/split.json'
     pilot_path = ROOT / 'analysis/pilot_results.json'
@@ -55,7 +55,7 @@ def main():
         'random_forest': lambda n: n.startswith('random_forest_'),
         'elastic_net_logistic': lambda n: n.startswith('elastic_net_logistic_'),
     }
-    # Freeze one CV choice per family before reading any test predictions.
+                                                                          
     cv_choices = {}
     for family, predicate in families.items():
         options = [r for r in pilot['results'] if predicate(r['name'])]
@@ -92,7 +92,7 @@ def main():
                                'torch': torch.__version__, 'cuda_available': torch.cuda.is_available(),
                                'nvidia_smi_exit': smi.returncode, 'device_used': 'CPU', 'threads': 4},
                'results': []}
-    # CPU is appropriate for these sklearn estimators; CUDA is unavailable here.
+                                                                                
     with threadpool_limits(limits=4):
         for name, source, model in candidates + [('majority_baseline', 'baseline', DummyClassifier(strategy='most_frequent'))]:
             started = time.monotonic()

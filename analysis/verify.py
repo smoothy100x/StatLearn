@@ -46,14 +46,14 @@ def audit():
     assert evidence['test_samples'] == len(test_ids)
     assert evidence['test_evaluated'] is False
 
-    # Positive controls for the same absence measurements used above.
+                                                                     
     control = np.array([[1., 2.], [1., 2.], [1., np.nan]])
     assert int((~np.isfinite(control)).sum()) == 1
     assert int(np.isnan(control).sum()) == 1
     assert len(control) - len(np.unique(control, axis=0)) == 1
     assert int((np.ptp(control, axis=0) == 0).sum()) == 1
 
-    # Verify the efficient implementation against an independent dense calculation.
+                                                                                   
     rng = np.random.default_rng(23)
     small = rng.normal(size=(18, 9))
     y = np.repeat(['a', 'b', 'c'], 6)

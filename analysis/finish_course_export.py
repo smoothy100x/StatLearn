@@ -76,11 +76,11 @@ def main():
                 r['tree_depth'] = int(model.get_depth())
                 r['tree_leaves'] = int(model.get_n_leaves())
             result['results'].append(r)
-            # Save progress immediately so an export failure cannot discard every model.
+                                                                                        
             write_json(OUT / 'test_progress.json', result)
             print(f"TEST {family}: {r['correct']}/161 = {100*r['accuracy']:.2f}%", flush=True)
         result['export_recovery_seconds'] = time.perf_counter() - started
-        # Keep original experiment duration plus the explicit recovery fit duration.
+                                                                                    
         result['initial_run_seconds_to_export'] = (
             pd.Timestamp(recovery['created_at_utc']) - pd.Timestamp(plan['created_at_utc'])).total_seconds()
         result['seconds'] = result['initial_run_seconds_to_export'] + result['export_recovery_seconds']

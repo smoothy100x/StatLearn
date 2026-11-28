@@ -34,7 +34,7 @@ def roster():
         assert digest(ROOT / path) == manifest[key]
     assert not set(split['train_ids']).intersection(split['test_ids'])
 
-    # The refactor moves the exact original candidate-building statements to a helper.
+                                                                                      
     original = json.loads((OUT/'original_candidate_ast.json').read_text())['ast']
     after = ast.parse((ROOT/'analysis/pilot.py').read_text())
     helper = next(n for n in after.body if isinstance(n,ast.FunctionDef) and n.name=='build_candidates')
@@ -93,7 +93,7 @@ def metrics():
                 assert math.isclose(stats[k],v,abs_tol=1e-12)
         expected_row = f"| {r['name']} | {'yes' if r['cv_selected'] else ''} | {correct}/{len(ps)} | {100*correct/len(ps):.2f}% | {sum(fs)/len(fs):.4f} |"
         assert expected_row in report
-    # Positive controls establish that errors and class imbalance affect the oracle.
+                                                                                    
     control = [{'actual':'a','predicted':'a'}, {'actual':'a','predicted':'b'}, {'actual':'b','predicted':'b'}]
     matrix, correct, recalls, precisions, fs = independent_metrics(control,['a','b'])
     assert matrix == [[1,1],[0,1]] and correct == 2

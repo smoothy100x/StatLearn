@@ -73,7 +73,7 @@ def run():
     classes=sorted(np.unique(y).tolist())
     roster={name:model for name,_,model in build_candidates()}
     frozen=['linear_svm_all_C0.01','regularized_lda_all_lambda0.1','random_forest_leaf1']
-    # The exact same fixed 512/128 partition is used for all true/shuffled comparisons.
+                                                                                       
     fit,val=next(StratifiedShuffleSplit(n_splits=1,test_size=.2,random_state=707).split(X,y))
     results={'design':'Fixed models; all new controls and repeated validations use only the original 640 training samples. Original test scores are not retuned.',
              'classes':classes,'fixed_models':frozen,'true_label_control':[], 'shuffled_training_label_controls':[],
@@ -106,7 +106,7 @@ def run():
             values=[r['accuracy'] for r in results['course_model_repeated_validation'] if r['name']==name]
             print(name,'10 training validation splits mean:',round(np.mean(values)*100,3),'range:',round(min(values)*100,3),round(max(values)*100,3),flush=True)
 
-        # Independently check the custom LDA against sklearn's classifier and dense covariance.
+                                                                                               
         rng=np.random.default_rng(88)
         synthetic=rng.normal(size=(30,55))
         sy=np.repeat(['a','b','c'],10)
@@ -118,7 +118,7 @@ def run():
         assert np.array_equal(ours.predict(sq),reference.predict(sq))
         results['implementation_checks']['high_dimensional_synthetic_matches_sklearn']=True
 
-        # Reproduce an already-exposed PCA-LDA result, without choosing new settings.
+                                                                                     
         pca_model=clone(roster['PCA20_regularized_lda_lambda1'])
         prep=clone(pca_model[:-1])
         Z=prep.fit_transform(X,y)
@@ -153,7 +153,7 @@ def verify_controls():
         null=[row['accuracy'] for row in r['shuffled_training_label_controls'] if row['name']==name]
         assert len(null)==5
         assert all(row['changed_training_labels']>0 for row in r['shuffled_training_label_controls'] if row['name']==name)
-        # This gate fails and demands investigation if destroying labels leaves a high score.
+                                                                                             
         assert max(null)<real-.2,(name,real,null)
         print(name,'real',round(real,5),'shuffled mean',round(float(np.mean(null)),5))
     assert r['implementation_checks']['high_dimensional_synthetic_matches_sklearn'] is True

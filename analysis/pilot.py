@@ -38,11 +38,11 @@ class RidgeLDA(ClassifierMixin, BaseEstimator):
         X = np.asarray(X, dtype=np.float64)
         self.classes_, yi, counts = np.unique(y, return_inverse=True, return_counts=True)
         means = np.array([X[yi == j].mean(0) for j in range(len(counts))])
-        # MLE pooled within-class covariance as in W09: S = R.T R / n.
+                                                                      
         R = (X - means[yi]) / np.sqrt(len(X))
         gram = R @ R.T
         gram.flat[::len(X) + 1] += self.lam
-        # Woodbury is an algebraic implementation of the lecture's exact estimator.
+                                                                                   
         self.coef_ = ((means.T - R.T @ solve(gram, R @ means.T, assume_a='pos')) / self.lam).T
         self.intercept_ = -0.5 * (means * self.coef_).sum(1) + np.log(counts / counts.sum())
         return self
@@ -72,7 +72,7 @@ def build_candidates():
         candidates.append((f'random_forest_leaf{leaf}', 'notes_W06', make_pipeline(
             VarianceThreshold(), RandomForestClassifier(n_estimators=300, min_samples_leaf=leaf,
             max_features='sqrt', n_jobs=4, random_state=42))))
-    # A compact gene panel makes the elastic-net pilot inexpensive; a full project tunes panel size too.
+                                                                                                        
     for C in [.1, 1]:
         candidates.append((f'elastic_net_logistic_ANOVA500_C{C}', 'research', make_pipeline(
             VarianceThreshold(), SelectKBest(f_classif, k=500), StandardScaler(),
@@ -110,7 +110,7 @@ def main():
              'test_evaluated': False}
     (OUT / 'audit.json').write_text(json.dumps(audit, indent=2))
     print(json.dumps(audit, indent=2), flush=True)
-    # Everything below operates on training rows only.
+                                                      
     Xt, yt = X[train], y[train]
     cv = list(StratifiedKFold(5, shuffle=True, random_state=2026).split(Xt, yt))
     candidates = build_candidates()

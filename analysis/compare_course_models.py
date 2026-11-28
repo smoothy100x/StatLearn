@@ -143,10 +143,10 @@ class VotingTreeEnsemble(ClassifierMixin, BaseEstimator):
         X = np.asarray(X, dtype=np.float32, order='C')
         votes = np.zeros((len(X), len(self.classes_)), dtype=np.int32)
         for tree in self.forest_.estimators_:
-            # sklearn's forest fits trees to integer-encoded global classes.
+                                                                            
             encoded = tree.predict(X, check_input=False).astype(np.intp)
             votes[np.arange(len(X)), encoded] += 1
-        # Ties use the first class in alphabetical order, as with the other models.
+                                                                                   
         return self.classes_[votes.argmax(axis=1)]
 
 
@@ -213,7 +213,7 @@ def representations(X_fit, X_evaluate, fit_ids, evaluate_ids):
     scaled_evaluate = scaler.transform(raw_evaluate)
     pca = PCA(n_components=max(PCA_DIMENSIONS), svd_solver='randomized',
               random_state=42, iterated_power=4, n_oversamples=10, whiten=False)
-    # Using transform on both avoids fit_transform's approximate score shortcut.
+                                                                                
     pca.fit(scaled_fit)
     projected_fit, projected_evaluate = pca.transform(scaled_fit), pca.transform(scaled_evaluate)
     arrays = {'raw_genes': (raw_fit, raw_evaluate),
@@ -397,7 +397,7 @@ def main():
                      'chosen': chosen, 'preprocessing': preprocessing,
                      'candidates': list(records.values())}
         write_json(OUT / 'selection.json', selection)
-        # No test values are passed to preprocessing/model fitting or selection.
+                                                                                
         arrays, audit = representations(X_train, data.loc[test_ids].to_numpy(dtype=np.float64),
                                         train_ids, test_ids)
         y_test = labels.loc[test_ids].to_numpy()
