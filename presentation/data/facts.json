@@ -1,0 +1,284 @@
+{
+  "n_samples": 801,
+  "n_features": 20531,
+  "train_n": 640,
+  "test_n": 161,
+  "class_order": [
+    "BRCA",
+    "COAD",
+    "KIRC",
+    "LUAD",
+    "PRAD"
+  ],
+  "class_counts": {
+    "BRCA": 300,
+    "KIRC": 146,
+    "LUAD": 141,
+    "PRAD": 136,
+    "COAD": 78
+  },
+  "train_counts": {
+    "BRCA": 240,
+    "KIRC": 116,
+    "LUAD": 113,
+    "PRAD": 109,
+    "COAD": 62
+  },
+  "test_counts": {
+    "BRCA": 60,
+    "KIRC": 30,
+    "LUAD": 28,
+    "PRAD": 27,
+    "COAD": 16
+  },
+  "missing_values": 0,
+  "nonfinite_values": 0,
+  "exact_duplicate_rows": 0,
+  "constant_genes_all_descriptive": 267,
+  "constant_genes_training": 277,
+  "genes_retained_training": 20254,
+  "training_zero_fraction": 0.14220888534411377,
+  "training_value_min_max": [
+    0.0,
+    20.7788287118
+  ],
+  "p_to_n_training": 31.646875,
+  "one_test_error_percentage_points": 0.6211180124223602,
+  "pca_variance_cumulative": {
+    "2": 0.19422894269598479,
+    "5": 0.36730264692682085,
+    "10": 0.4701202054355256,
+    "20": 0.5430852534139234,
+    "30": 0.5875540863711034,
+    "50": 0.6476848361611227,
+    "100": 0.7357349211318053
+  },
+  "results": [
+    {
+      "family": "PCA + ordinary LDA",
+      "spec": {
+        "id": "candidate_002",
+        "family": "PCA + ordinary LDA",
+        "representation": "pca20",
+        "params": {
+          "pooled": true,
+          "lam": 0.0
+        }
+      },
+      "correct": 160,
+      "n_test": 161,
+      "test_accuracy": 0.9937888198757764,
+      "test_macro_f1": 0.9900396151669497,
+      "cv_accuracy": 0.9984375,
+      "cv_macro_f1": 0.9986987399770906,
+      "cv_accuracy_sd": 0.0034938562148434213,
+      "interval95": [
+        0.965880874845245,
+        0.9998427588979373
+      ]
+    },
+    {
+      "family": "Regularized LDA",
+      "spec": {
+        "id": "candidate_006",
+        "family": "Regularized LDA",
+        "representation": "scaled_genes",
+        "params": {
+          "lam": 0.1
+        }
+      },
+      "correct": 161,
+      "n_test": 161,
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0,
+      "cv_accuracy": 0.9984375,
+      "cv_macro_f1": 0.9986987399770906,
+      "cv_accuracy_sd": 0.0034938562148434213,
+      "interval95": [
+        0.9773481985863577,
+        1.0
+      ]
+    },
+    {
+      "family": "PCA + QDA",
+      "spec": {
+        "id": "candidate_011",
+        "family": "PCA + QDA",
+        "representation": "pca10",
+        "params": {
+          "pooled": false,
+          "lam": 0.0
+        }
+      },
+      "correct": 160,
+      "n_test": 161,
+      "test_accuracy": 0.9937888198757764,
+      "test_macro_f1": 0.9900396151669497,
+      "cv_accuracy": 0.9984375,
+      "cv_macro_f1": 0.9986987399770906,
+      "cv_accuracy_sd": 0.0034938562148434213,
+      "interval95": [
+        0.965880874845245,
+        0.9998427588979373
+      ]
+    },
+    {
+      "family": "PCA + regularized QDA",
+      "spec": {
+        "id": "candidate_018",
+        "family": "PCA + regularized QDA",
+        "representation": "pca10",
+        "params": {
+          "pooled": false,
+          "lam": 0.1
+        }
+      },
+      "correct": 160,
+      "n_test": 161,
+      "test_accuracy": 0.9937888198757764,
+      "test_macro_f1": 0.9900396151669497,
+      "cv_accuracy": 0.9984375,
+      "cv_macro_f1": 0.9986987399770906,
+      "cv_accuracy_sd": 0.0034938562148434213,
+      "interval95": [
+        0.965880874845245,
+        0.9998427588979373
+      ]
+    },
+    {
+      "family": "k-nearest neighbors",
+      "spec": {
+        "id": "candidate_031",
+        "family": "k-nearest neighbors",
+        "representation": "scaled_genes",
+        "params": {
+          "n_neighbors": 3
+        }
+      },
+      "correct": 158,
+      "n_test": 161,
+      "test_accuracy": 0.9813664596273292,
+      "test_macro_f1": 0.9822877099231642,
+      "cv_accuracy": 0.9984375,
+      "cv_macro_f1": 0.9986987399770906,
+      "cv_accuracy_sd": 0.0034938562148434213,
+      "interval95": [
+        0.9465126457402586,
+        0.9961407073810962
+      ]
+    },
+    {
+      "family": "Kernel density classifier",
+      "spec": {
+        "id": "candidate_062",
+        "family": "Kernel density classifier",
+        "representation": "pca20",
+        "params": {
+          "bandwidth": 10.0
+        }
+      },
+      "correct": 157,
+      "n_test": 161,
+      "test_accuracy": 0.9751552795031055,
+      "test_macro_f1": 0.969406496660595,
+      "cv_accuracy": 0.9984375,
+      "cv_macro_f1": 0.9986573963078399,
+      "cv_accuracy_sd": 0.0034938562148434213,
+      "interval95": [
+        0.9376116776804737,
+        0.9931900771167406
+      ]
+    },
+    {
+      "family": "Classification tree",
+      "spec": {
+        "id": "candidate_065",
+        "family": "Classification tree",
+        "representation": "raw_genes",
+        "params": {
+          "ccp_alpha": 0.0,
+          "min_samples_leaf": 1
+        }
+      },
+      "correct": 159,
+      "n_test": 161,
+      "test_accuracy": 0.9875776397515528,
+      "test_macro_f1": 0.9831268414293269,
+      "cv_accuracy": 0.978125,
+      "cv_macro_f1": 0.9764488690333332,
+      "cv_accuracy_sd": 0.013975424859373685,
+      "interval95": [
+        0.955848407680362,
+        0.9984920381266038
+      ]
+    },
+    {
+      "family": "Bagged classification trees",
+      "spec": {
+        "id": "candidate_077",
+        "family": "Bagged classification trees",
+        "representation": "raw_genes",
+        "params": {
+          "n_estimators": 100,
+          "max_features": null,
+          "min_samples_leaf": 1
+        }
+      },
+      "correct": 160,
+      "n_test": 161,
+      "test_accuracy": 0.9937888198757764,
+      "test_macro_f1": 0.994710743801653,
+      "cv_accuracy": 0.99375,
+      "cv_macro_f1": 0.9934379228366726,
+      "cv_accuracy_sd": 0.006536406457297465,
+      "interval95": [
+        0.965880874845245,
+        0.9998427588979373
+      ]
+    },
+    {
+      "family": "Random forest",
+      "spec": {
+        "id": "candidate_079",
+        "family": "Random forest",
+        "representation": "raw_genes",
+        "params": {
+          "n_estimators": 300,
+          "max_features": "sqrt",
+          "min_samples_leaf": 1
+        }
+      },
+      "correct": 160,
+      "n_test": 161,
+      "test_accuracy": 0.9937888198757764,
+      "test_macro_f1": 0.994710743801653,
+      "cv_accuracy": 0.996875,
+      "cv_macro_f1": 0.9973561362849305,
+      "cv_accuracy_sd": 0.00427908248050911,
+      "interval95": [
+        0.965880874845245,
+        0.9998427588979373
+      ]
+    },
+    {
+      "family": "Majority baseline",
+      "spec": {
+        "id": "candidate_081",
+        "family": "Majority baseline",
+        "representation": "raw_genes",
+        "params": {}
+      },
+      "correct": 60,
+      "n_test": 161,
+      "test_accuracy": 0.37267080745341613,
+      "test_macro_f1": 0.10859728506787329,
+      "cv_accuracy": 0.375,
+      "cv_macro_f1": 0.10909090909090909,
+      "cv_accuracy_sd": 0.0,
+      "interval95": [
+        0.2978619253587957,
+        0.4522603443622162
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+\partinfo{4}{Neighbors, density and trees}{Ensembles}{\SpeakerD}
+
+\slide{Three nearest neighbors}{
+ \chart{13}{49}{175}{toy_neighbors.pdf}
+ \atp{199}{55}{105}{\stackitem{Find nearby samples}{Compute Euclidean distances using the retained, standardized gene features.}}
+ \atp{199}{104}{105}{\stackitem{Vote among the closest three}{In the schematic, two of the three neighbors belong to class A.}}
+ \atp{199}{150}{105}{\captiontext{Illustration with two synthetic classes.}}
+}
+
+\slide{Kernel density classification}{
+ \atp{16}{52}{284}{\bodytext{Estimate a density for each tumor type by placing a Gaussian kernel around every training sample in that class.}}
+ \atp{16}{84}{282}{\centering\color{Accent}\Type{28}{35}$\displaystyle
+ \widehat{p}(x\mid c)=\frac{1}{n_c}\sum_{i:y_i=c} K_h(x-x_i)$}
+ \rect{16}{114}{288}{.45}{Line}
+ \atp{16}{124}{129}{\stackitem{20 PCA components}{Keep the density estimate in a smaller feature space.}}
+ \atp{165}{124}{139}{\stackitem{Bandwidth $h=10$}{Smooth the class density, then weight it by the class prior.}}
+}
+
+\slide{Classification tree}{
+ \atp{16}{52}{128}{\stackitem{Recursive splits}{Choose a gene and threshold that reduce class impurity. Continue splitting and predict the most common class in each leaf.}}
+ \atp{16}{113}{129}{\stackitem{Selected tree}{Minimum leaf size 1 and pruning parameter $\alpha=0$.}}
+ \rect{167}{50}{137}{90}{Accent!7!white}
+ \atp{173}{55}{125}{\centering\color{Accent}\Type{18}{23}\bfseries Is expression $x_j\leq t$?}
+ \rect{235}{71}{.6}{12}{Accent!70!white}
+ \rect{202}{83}{67}{.6}{Accent!70!white}
+ \rect{202}{83}{.6}{9}{Accent!70!white}
+ \rect{268}{83}{.6}{9}{Accent!70!white}
+ \atp{174}{96}{57}{\centering\midtext{Yes\par Left branch}}
+ \atp{240}{96}{57}{\centering\midtext{No\par Right branch}}
+ \atp{173}{125}{126}{\centering\captiontext{Schematic split on one gene feature.}}
+}
+
+\slide{Bagging and random forests}{
+ \atp{16}{50}{285}{\bodytext{Train trees on bootstrap samples of the fitting rows. Each tree casts one vote for its predicted tumor class.}}
+ \stepbox{16}{88}{134}{Bagging: 100 trees}{All retained genes are eligible at each split.}
+ \stepbox{166}{88}{138}{Random forest: 300 trees}{At each split, consider a random subset of roughly $\sqrt{p}$ genes.}
+ \atp{16}{146}{284}{\captiontext{Both ensembles used hard voting in the final course comparison.}}
+}
+
+\slide{Validation score as trees are added}{
+ \chart{14}{49}{179}{forest_growth.pdf}
+ \atp{205}{56}{98}{\metric{99.69\%}{mean validation accuracy with 50 or more trees}}
+ \atp{205}{108}{98}{\midtext{Accuracy rises from 91.88\% with one tree and levels off near 50 in this diagnostic.}}
+ \atp{205}{142}{98}{\captiontext{Five training folds. Test rows excluded.}}
+}
+
+\slide{Validation score versus training size}{
+ \chart{14}{49}{179}{learning.pdf}
+ \atp{205}{55}{98}{\stackitem{51 to 512 samples}{Across three selected models, mean validation accuracy was already above 97\% at the smallest training size.}}
+ \atp{205}{110}{98}{\stackitem{Reading the curve}{These are training-fold diagnostics with fixed model settings and a zoomed vertical axis.}}
+}

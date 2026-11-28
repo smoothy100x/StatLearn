@@ -1,0 +1,238 @@
+                                      W04-L01
+
+
+                                      August 10, 2026
+
+
+Single Layer Perceptron
+
+
+                                                  Y
+                                       f (w0 X0 + · · · + wp Xp )
+
+
+                                             w2
+                                     w0 w1              w3    wp
+
+
+                          1 X0       X1      X2         X3   ···    Xp
+
+                                   Input layer
+
+                                   Single layer perceptron
+
+
+ Input–output relationship
+                                             p
+                                              X       
+                                   Y = f w0 +   wi Xi
+                                                  i=1
+
+ If f (t) = t, then we get the linear model.
+ Usually, f is known and it is an increasing function / non-decreasing function.
+
+                                               1
+                                      
+                                      f (t) =               Sigmoid
+                           example :        1 + e−t
+                                      = max{0, t}            ReLU
+                                     
+
+
+   In general, this gives us a model which can be viewed as a generalized linear model.
+
+
+Multilayer Perceptron Model
+(with one hidden layer)
+
+In order to capture the complex relationship between input and output variables, sometimes we
+use a complex model, where one or more hidden layers are introduced between the input and
+the output layers.
+                                                                Y
+
+                                                    w1               w2        wk
+                                         H1                     H2                            Hk
+                                                                          ···
+
+                                       w01     w11                         wpk
+
+
+                               1   X0         X1         X2          ···                 Xp
+
+                                                    Input layer
+
+                    Multilayer perceptron model (with one hidden layer)
+
+
+
+                                        p
+                                         X       
+                           Hj = fj w0j +   wij Xi ,                            j = 1, 2, . . . , k
+                                               i=1
+
+                                             k
+                                              X             
+                           Y = f w0 +               wj Hj
+                                              j=1
+
+  In general,
+
+                                              k                            p
+                                   (                                                           !)
+                                              X                            X
+                            Y = f w0 +              wj fj w0j +                      wij Xi
+                                              j=1                              i=1
+
+
+  If f (t) = t,
+
+                                                         k
+                                                         X
+                                                               wj fj αj′ X
+                                                                                     
+                                        Y = w0 +
+                                                         j=1
+
+                    αj = (w0j , w1j , . . . , wpj ),             X = (X0 , X1 , . . . , Xp )
+i.e. equivalent to write
+                                                     k
+                                                     X
+                                                           fj∗ αj′ X
+                                                                           
+                                              Y =
+                                                     j=1
+
+which is the projection pursuit model.
+
+
+
+Using a multi-layer perceptron model with sigmoid transformations at the hidden layer, one
+can approximate any continuous function defined on a compact domain to any desired level
+of accuracy.
+                       sup f (x) − fMLP (x) < ε for any given ε > 0
+                           x
+
+provided there are enough neurons in the hidden layer (Hornik, Stinchcombe & White
+(1989)).
+
+
+
+
+                                                           2
+Projection Pursuit Model
+Here we are looking for a model of the form
+                                                            k
+                                                            X
+                                                                  fj αj′ X
+                                                                             
+                                   f (x1 , . . . , xp ) =
+                                                            j=1
+
+and we need to estimate the fj ’s and the αj ’s.
+   First consider the case k = 1.
+
+                                        y1       x11 x21 · · · xp1
+                                        y2       x12 x22 · · · xp2
+                                         ..       ..  ..        ..
+                                          .        .   .         .
+                                        yn       x1n x2n · · · xpn
+
+   How we want to find α1 and f1 :
+                                         n
+                                         X                        2
+                                                 yi − f1 (α1′ xi )
+                                         i=1
+
+gets minimized.
+    We can use an iterative method for this purpose.
+    Note that given any α1 , we can compute
+
+                                    z1 = α1′ x1 , . . . , zn = α1′ xn
+
+and fit f1 (approximate f1 ) using splines.
+
+How to update α1 ?
+     (0)                                        (0)
+Let α1 be the initial choice of α1 and f1             be the current estimate of f1 .
+
+       X                 2 X         (0)       2
+         yi − f1 (α1′ xi ) ≈     yi − f1 (α1′ xi )
+                                "                                                                  #2
+                                         (0) (0)              (0)    (0)
+                              X
+                            ≈     yi − f1 (α1 ′ xi ) − (α1 − α1 )′ ∇f1 (α1′ xi )             (0)
+                                                                                        α1 =α1
+                                X             (0)      2
+                            =     yi∗ − (α1 − α1 )′ δi∗
+
+
+
+                             Ψ(α) ≈ Ψ(α0 ) + (α − α0 )′ Ψ′ (α)
+                                                                             α=α0
+                                                                  ′
+                             Ψ(α) = Ψ(α0 ) + (α − α0 ) ∇Ψ(α)
+                                                                                 α=α0
+
+                                                                       (1)
+   We can find the minimizer and that can be used as α1 .
+   We can proceed this way to get the final estimates of α1 and f1 .
+   If K > 1 (e.g. assume that K = 2):
+   After getting α1 and f1 , we redefine the response variable
+
+                                              ỹ = y − f1 (α1′ X)
+
+
+                                                        3
+and proceed similarly.
+                                     X                                        2
+                                           yi − f1 (α1′ xi ) − f2 (α2′ xi )
+                                            X                      2
+                                                 ỹi − f2 (α2′ xi )
+
+   We stop when the reduction in RSS(Residual sum of squares) is less than a user-defined
+threshold.
+
+
+Other Estimates for Regression Function
+Nearest Neighbor Method
+                           X    5     7       8      8.5       9.7     10.6   11.6       13
+                           Y    11    13      14     15        14       13     12        10
+   (Example with k = 3, ŷ = 14)
+                                                       P
+                                                           xi ∈Nk (x) yi
+                                           fˆk (x) =
+                                                                k
+where Nk (x) is the collection of k-neighbors of x.
+   This nearest neighbor estimate is piecewise constant.
+   This can be easily generalized to higher dimension.
+
+  In order to get the consistency of k-VN estimator, we need
+                                                       k
+                                k→∞           and        →0           as   n→∞
+                                                       n
+  (Stone, 1977).
+
+
+Weighted Nearest Neighbor Method
+Instead of nearest neighbor, one can use the weighted nearest neighbor method. In that case,
+the estimator is defined as
+                                                       X                    
+                                                                 w ∥x − xi ∥ Yi
+                                             i: xi ∈Nk (x)
+                               fˆk-WNN (x) =        X                               ,
+                                                                     w ∥x − xi ∥
+                                                    i: xi ∈Nk (x)
+
+ where w : R+ → R+ is a non-increasing function.
+
+
+
+
+                                  0
+
+                         Illustration of a non-increasing weight function w
+
+
+
+                                                           4
+

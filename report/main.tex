@@ -1,0 +1,161 @@
+\documentclass[10pt,journal,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Classifying Five Tumor Types from RNA-Seq Expression},pdfsubject={Comparison of nine classical statistical classifiers},pdfkeywords={RNA-Seq, statistical learning, LDA, PCA, tumor classification}}
+\graphicspath{{figures/}}
+\input{numbers.tex}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\method}[1]{\textit{#1}}
+\setlength{\emergencystretch}{1.3em}
+\interdisplaylinepenalty=2500
+\pagestyle{plain}
+\title{Classifying Five Tumor Types from RNA-Seq Expression:\\A Comparison of Classical Statistical Models}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+High-dimensional gene-expression data provide a useful setting for examining whether classical statistical models can deliver accurate predictions without complex architectures. This study compares nine classifiers taught in a statistical learning course on the UCI gene expression cancer RNA-Seq dataset: 801 samples, 20,531 expression variables, and five tumor types. A saved stratified partition contains 640 training and 161 test samples. Constant-feature removal, standardization, dimensionality reduction, and parameter selection are confined to fitting data. Five-fold training cross-validation selects configurations for discriminant analysis, nearest neighbors, kernel density classification, classification trees, bagging, and random forests. Regularized linear discriminant analysis correctly classifies all 161 test samples. PCA followed by ordinary LDA, both QDA variants, bagging, and random forests each classify 160 correctly. The remaining methods achieve 97.52--98.76\% test accuracy, compared with 37.27\% for a majority baseline. Learning curves, sample-level error analysis, shuffled-label controls, and numerical reference checks support a strong predictive relationship within this collection. The test split had been viewed during earlier work; these comparisons therefore do not constitute a fresh independent final test. The results demonstrate effective course methods while leaving external validity, batch confounding, and clinical utility unresolved.
+\end{abstract}
+\begin{IEEEkeywords}
+Gene expression, tumor classification, regularized discriminant analysis, principal component analysis, model evaluation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{G}{ene-expression} measurements summarize the activity of many genes in a biological specimen. When specimens originate from distinct tumor types, their expression profiles may contain information that supports statistical classification. The public UCI gene expression cancer RNA-Seq collection provides such a problem: each row is a sample, each numeric column is a gene-expression variable, and a separate label identifies one of five tumor classes~\cite{uci}. Its origin in the broader TCGA Pan-Cancer resource provides biological context for studying variation across tumor lineages~\cite{tcga}.
+
+The statistical difficulty is apparent before any model is fitted. There are many more expression variables than observations. In the training partition used here, 20,254 nonconstant predictors remain for only 640 samples. A conventional covariance matrix is therefore singular, and a method that requires an ordinary inverse cannot be applied directly. At the same time, high dimensionality does not imply that prediction must be difficult. A large number of correlated measurements can encode a comparatively simple separation between classes.
+
+This project asks a practical question: \emph{how well do the models developed in the course classify these five tumor types when preprocessing and evaluation are implemented carefully?} The comparison covers linear and quadratic discriminant analysis, their regularized variants, nearest neighbors, kernel density classification, a single classification tree, bagged trees, and a random forest. PCA is used where dimensionality reduction is needed. All predictive families belong to the supplied course material~\cite{course}; numerical linear-algebra identities and plotting tools support their implementation.
+
+The central finding is simple. Strong test performance occurs across several families. Regularized LDA attains 161 correct predictions out of 161, while five other classifiers make one error each. A sophisticated model is therefore not required to obtain high accuracy on this particular collection. However, the interpretation requires care. Accurate classification of already represented tumor types is different from predicting clinical outcomes, recognizing unseen diseases, or detecting cancer against healthy tissue.
+
+The study provides a consistent comparison, explicit estimators, saved individual predictions, and checks of the unusually high accuracy. Learning curves explain model construction, and error analysis distinguishes equally accurate classifiers. The evaluation chronology is explicit: the saved test set was exposed earlier, although new configuration choices use training CV alone.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{tissue_expression_concept.png}
+\caption{Conceptual relationship between biological material, RNA expression measurements, and a numeric sample-by-gene representation. The artwork was generated with an image-generation tool for explanation; it is not measured tissue imagery, an observed expression heatmap, or a reconstruction of the original sequencing protocol. Every quantitative figure elsewhere is calculated from the dataset or saved experiments.}
+\label{fig:concept}
+\end{figure*}
+
+\section{Dataset and Exploratory Analysis}
+\subsection{Source, observations, and prediction target}
+The dataset is distributed by the UCI Machine Learning Repository under CC BY 4.0~\cite{uci}. The repository describes the observations as an extraction of expression profiles from the RNA-Seq HiSeq PANCAN collection. The local files comprise a numeric feature matrix and a separate label file. Reading the sample identifier as the row index gives $X\in\R^{801\times20531}$ and a target vector with five classes. Figure~\ref{fig:concept} illustrates the representation at a conceptual level.
+
+The class abbreviations are BRCA (breast carcinoma), COAD (colon adenocarcinoma), KIRC (kidney renal clear cell carcinoma), LUAD (lung adenocarcinoma), and PRAD (prostate adenocarcinoma). The objective is to assign a specimen to one of these existing classes. There are no healthy controls, survival times, treatment responses, or cancer-stage outcomes in the provided analysis files. Consequently, the measured task is \emph{tumor-type discrimination}.
+
+\begin{table}[t]
+\caption{Observed class counts and the saved stratified partition.}
+\label{tab:counts}
+\centering\small
+\input{tables/classes.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{class_distribution.pdf}
+\caption{Class composition. Solid segments are the 640 training samples; hatched segments are the 161 test samples. The split preserves the approximate class proportions.}
+\label{fig:counts}
+\end{figure}
+
+Table~\ref{tab:counts} and Fig.~\ref{fig:counts} show moderate imbalance. BRCA contributes 300 observations, compared with 78 for COAD. Training frequencies therefore matter both as empirical prior probabilities and as a reason to report a class-balanced metric. A classifier that predicts BRCA for every test observation obtains 60 correct predictions without using expression values. This baseline is deliberately included in the comparison.
+
+\subsection{Alignment, data quality, and supplied measurement scale}
+Sample identifiers are used to align the two files before constructing predictors and labels. The checks require unique identifiers, equal sample sets, and target alignment in feature-row order. Identifiers are never passed to a classifier. All feature names follow the anonymous \texttt{gene\_} convention; the class column belongs only to the response vector. These rules prevent accidental learning from row identifiers or the target itself.
+
+Direct inspection finds no missing entries, nonfinite measurements, or exactly duplicated expression vectors. The supplied values are continuous, range from 0 to approximately 20.78 in the training partition, and include \ZeroFraction\% exact zeros. They are not treated as raw sequencing read counts. Because the exact upstream transformation is not established by the distributed metadata, no additional logarithm or count normalization is imposed.
+
+There are 267 genes that are constant across all 801 samples. That descriptive count is distinct from the preprocessing result: fitting a zero-variance filter using only the 640 training observations removes \ConstantTrainingGenes\ genes and retains \RetainedGenes. The difference is expected because a feature can be constant within training data yet vary in test data. Using the global count to define a fixed filter would let evaluation observations influence preprocessing.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{expression_distribution.pdf}
+\caption{Training-data summaries. (a) Distribution of the supplied expression measurements, using all 640 training rows. (b) Variation among genes on a logarithmic variance scale. These are descriptive measurements, not assumptions that the supplied values are raw counts or normally distributed.}
+\label{fig:distribution}
+\end{figure*}
+
+Figure~\ref{fig:distribution} shows the mixture of zero and nonzero expression measurements and substantial differences in gene variability. The histogram is useful for checking the numeric scale and identifying gross processing errors. It does not establish a particular biological noise model. Likewise, the variance plot motivates filtering constants and treating the scale of each feature explicitly before distance- or covariance-based classification.
+
+\subsection{Principal-component views}
+For exploration, a scaler and a 100-component PCA basis are fitted on the training partition alone. The first two components explain \PcaTwoVariance\% of standardized training variance, the first ten explain \PcaTenVariance\%, and the first twenty explain \PcaTwentyVariance\%. The first 100 explain \PcaHundredVariance\%. These fractions describe unsupervised variation; none is selected by looking at test labels.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{pca_projection.pdf}
+\caption{PCA projections of the 640 training samples. Points are colored by the observed tumor labels after PCA has been fitted without those labels. Axis percentages indicate standardized training variance explained. Visible class structure supports a useful low-dimensional view, but this plot neither displays the full classifier nor proves separation in every direction.}
+\label{fig:pca}
+\end{figure*}
+
+The projections in Fig.~\ref{fig:pca} provide a compact view of class structure. PCA maximizes variance rather than classification accuracy~\cite{pca}; it may preserve useful variation while discarding lower-variance predictive directions. A successful PCA classifier therefore needs empirical validation, not a variance threshold chosen solely for visual appeal. Conversely, a small overlap in a two-dimensional projection need not imply overlap in the original 20,254-dimensional space.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{pca_variance.pdf}
+\caption{Cumulative training variance explained by the first 100 components. The predictive models search a fixed grid of component counts using training CV; the explained-variance curve is descriptive.}
+\label{fig:scree}
+\end{figure}
+
+Figure~\ref{fig:heatmap} summarizes the 40 genes with the largest training variances. Each column is standardized using its training mean and standard deviation, and each cell is the class average of those standardized values. The ordering is based on variance, not on a test-set association. The heatmap illustrates coordinated expression patterns, but anonymous identifiers prevent interpreting a column as a specific biological marker.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{class_expression_heatmap.pdf}
+\caption{Class means for 40 genes chosen by training variance. Color represents standardized expression averaged within each class; the display is clipped at $\pm2$ for contrast. This exploratory gene subset is not used as a supervised feature-selection step in the classifier comparison.}
+\label{fig:heatmap}
+\end{figure*}
+
+\section{Preprocessing and Experimental Protocol}
+\subsection{Saved partition and evaluation chronology}
+The original stratified random split uses an 80/20 allocation with random seed 42. Its exact sample assignments and order are stored, rather than regenerated independently for each model. The result is 640 training samples and 161 test samples. All methods receive the same partition. Training cross-validation uses five stratified folds, shuffling with seed 2026; each fit contains 512 observations and each validation fold contains 128.
+
+There are two stages in the project's history. Earlier exploratory experiments evaluated some classifiers and then exposed the saved test results. The present nine-family comparison was conducted afterward. Its search grids and selection rule were recorded before its test-scoring phase, and settings were selected using training folds only. Nevertheless, the analyst had already seen earlier results from the same test set. The present table is therefore an additional comparison on an exposed holdout, not a newly untouched external evaluation. This distinction is retained throughout the interpretation.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{evaluation_workflow.pdf}
+\caption{Recorded evaluation procedure. Preprocessing is learned separately inside each fitting fold. Cross-validation determines the selected configuration for each family before refitting on all 640 training samples. The test partition is explicitly marked as previously exposed; it is not used to choose new parameters.}
+\label{fig:workflow}
+\end{figure*}
+
+\subsection{Transformations learned within fitting data}
+The first operation is a zero-variance filter. For the applicable classifiers, the next operation standardizes each retained gene:
+\begin{equation}
+ z_{ij}=\frac{x_{ij}-\bar{x}_{j,\mathrm{fit}}}{s_{j,\mathrm{fit}}}.
+\end{equation}
+Both quantities are estimated only from fitting observations. The same fitted transformation is then applied to validation or test rows. No imputation is needed, and neither synthetic oversampling nor additional expression normalization is performed.
+
+PCA-based classifiers then project standardized values onto fitting-data principal directions. If $V_d$ contains the first $d$ loading vectors, the transformed sample is
+\begin{equation}
+ u_i=V_d^\top(z_i-\bar z_{\mathrm{fit}}).
+\end{equation}
+Components are not whitened. Within each CV fold, a randomized 100-component basis is fitted with a fixed seed and shared by its nested prefixes. This reduces duplicate computation while keeping fitting information within the fold. Both training and evaluation scores are calculated with the same transformation operation.
+
+Regularized LDA operates on all retained standardized genes. Ordinary LDA and both QDA variants use PCA. The nearest-neighbor search compares the scaled full-gene representation with several PCA representations, while kernel density classification uses PCA representations. Trees use the filtered supplied expression values directly, without standardization or PCA. Figure~\ref{fig:workflow} summarizes these boundaries.
+
+\subsection{Configuration search and selection}
+The declared roster contains 82 configurations, including the baseline. For each family, the primary configuration maximizes mean validation macro-F1. Mean accuracy resolves a macro-F1 tie; an exact remaining tie retains the first configuration in the declared order. This rule matters because many candidates have almost identical validation predictions. It prevents a post-hoc preference for whichever tied setting later obtains the higher test score.
+
+The PCA grid for ordinary LDA is $d\in\{5,10,20,30,50,100\}$. Regularized LDA uses $\lambda\in\{0.1,1,10,100\}$. QDA uses $d\in\{5,10,20,30\}$, with the same four positive regularization values for regularized QDA. The smaller QDA grid remains below the smallest fitting class count, avoiding an automatically singular class covariance.
+
+For $k$NN, $k\in\{1,3,5,9,15\}$ is crossed with all scaled genes or PCA dimensions 20, 50, and 100. Kernel density classification crosses PCA dimensions 5, 10, and 20 with Gaussian bandwidths $h\in\{1,3,10,30,100\}$. Trees cross minimum leaf sizes 1 and 3 with pruning penalties $\alpha\in\{0,0.001,0.003,0.01,0.03,0.1\}$. Bagging and random forests compare leaf sizes 1 and 3; their sizes are fixed at 100 and 300 trees, respectively.
+
+These CV scores are selection statistics. They are not estimates from nested cross-validation. Reusing the same folds to choose a configuration and quote its best score can introduce optimism~\cite{nested}. All preprocessing is nevertheless repeated inside folds, avoiding the separate leakage problem associated with learning transformations or gene filters from evaluation data~\cite{bias}.
+
+\subsection{Performance measures}
+For $N$ evaluated samples, accuracy is
+\begin{equation}
+ \mathrm{Accuracy}=\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\{\widehat y_i=y_i\}.
+\end{equation}
+For each class $c$, precision and recall use the corresponding one-versus-rest counts. Its F1 score is $2\mathrm{TP}_c/(2\mathrm{TP}_c+\mathrm{FP}_c+\mathrm{FN}_c)$. Macro-F1 is the unweighted mean across the five class F1 scores. Balanced accuracy is the unweighted mean class recall. These summaries complement overall accuracy by giving COAD the same class-level weight as BRCA.
+
+Confusion matrices use true classes as rows and predicted classes as columns, always ordered BRCA, COAD, KIRC, LUAD, and PRAD. Individual mistakes are retained with their sample identifiers. One error among 161 test observations changes accuracy by about 0.62 percentage points, so exact counts are reported alongside percentages.
+
+\input{sections/models.tex}
+\input{sections/results.tex}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\label{LastMainPage}
+\clearpage
+\appendices
+\input{sections/appendix.tex}
+\end{document}

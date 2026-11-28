@@ -1,0 +1,20 @@
+{
+  "source_hashes": {
+    "TCGA-PANCAN-HiSeq/data.csv": "e3e7eff51f4a5fe5f121fb183c09786c767c755ef10d1c7b3ce3c193a7082ca9",
+    "TCGA-PANCAN-HiSeq/labels.csv": "e1653ccf5a630deb3b953ccac5a8b331b89adc5433e5d2d3444c1fc01d79e7aa",
+    "analysis/split.json": "c26aa36e9fa5b7ad55d75127d299be5a5f644ff6cf9fa47151a77e6bb4855256",
+    "analysis/course_comparison/plan.json": "cb4c43b1f9c5ff97861df01906950bb791684d6ac129c04c884a2a0d56f9dab6",
+    "analysis/course_comparison/selection.json": "a622deb60294d4bfaa8a3a9cfea7d818d6091a29a724080d6da20d1d09282616",
+    "analysis/course_comparison/results.json": "41c790a78c472b9ad96839b0751c5b177ceb15bb9380a51986b448e55b1527cf",
+    "analysis/robustness/controls.json": "47e16cf7d586c3b4626dc79ed42223639397103f056b5703b07d035ec41d3e2b"
+  },
+  "conceptual_artwork": {
+    "mode": "built-in image_gen",
+    "asset": "figures/tissue_expression_concept.png",
+    "prompt": "artwork_prompt.txt"
+  },
+  "author_details_omitted": true,
+  "layout": "IEEEtran journal, 10pt, two columns",
+  "test_previously_exposed": true,
+  "test_used_to_tune_new_diagnostics": false
+}

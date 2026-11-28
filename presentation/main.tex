@@ -1,0 +1,40 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt]{article}
+\input{slide_style}
+\input{team}
+\begin{document}
+\begin{sheet}
+ \rect{0}{0}{320}{180}{Navy}
+ \rect{0}{0}{320}{3}{Data}
+ \atp{16}{18}{160}{\coverlabel{STATISTICAL LEARNING PROJECT}}
+ \atp{16}{37}{161}{\color{white}\Type{42}{44}\bfseries Classifying Five\par Tumor Types\par from RNA-Seq}
+ \atp{17}{91}{150}{\color{Mist}\Type{19}{24}A comparison of nine classical classifiers}
+ \rect{174}{27}{130}{83}{white}
+ \atp{176}{35}{126}{\includegraphics[width=\linewidth]{rna_concept.png}}
+ \atp{177}{101}{122}{\centering\color{Muted}\Type{10.5}{12}Concept illustration}
+ \rect{17}{121}{287}{.45}{Mist!40!Navy}
+ \atp{17}{132}{85}{\color{white}\Type{18}{24}\SpeakerA\par\SpeakerD}
+ \atp{112}{132}{108}{\color{white}\Type{18}{24}\SpeakerB\par\SpeakerE}
+ \atp{236}{132}{68}{\color{white}\Type{18}{24}\SpeakerC}
+ \atp{17}{163}{285}{\color{Ice}\Type{12.5}{15}UCI Gene Expression Cancer RNA-Seq dataset}
+\end{sheet}
+\input{01-data}
+\input{02-evaluation}
+\input{03-discriminants}
+\input{04-classifiers}
+\input{05-results}
+
+\begin{sheet}
+ \rect{0}{0}{320}{180}{Navy}
+ \rect{0}{0}{320}{3}{Results}
+ \atp{17}{25}{284}{\coverlabel{STATISTICAL LEARNING PROJECT}}
+ \atp{16}{48}{285}{\color{white}\Type{57}{61}\bfseries Thank you}
+ \atp{18}{78}{244}{\color{Ice}\Type{24}{27}Questions and discussion}
+ \rect{18}{106}{284}{.45}{Mist!40!Navy}
+ \atp{18}{117}{280}{\color{Mist}\Type{15}{20}\bfseries References}
+ \atp{18}{130}{280}{\color{white}\Type{13}{18}%
+   [1] S. Fiorini, \emph{Gene Expression Cancer RNA-Seq}, UCI Machine Learning Repository, 2016. \href{https://doi.org/10.24432/C5R88H}{DOI: 10.24432/C5R88H}.\par
+   [2] Statistical Learning course notes, W01 L02 and W05--W10.\par
+   [3] Project report, \emph{Classifying Five Tumor Types from RNA-Seq Expression}, and archived experiment outputs.}
+\end{sheet}
+\end{document}

@@ -1,0 +1,405 @@
+WO7                                                                                Statistical Learning-I
+
+
+
+
+    MARS (Multivariate Adaptive Regression Splines)
+           and Classification / Bayes Decision Theory
+
+                                Lecture Notes, Statistical Learning-I
+
+
+
+
+1     MARS (Multivariate Adaptive Regression Splines)
+
+
+
+
+Start with B0 (x) = 1 & x.
+
+1.1     Possible choices for Knots
+                                      X(1) , X(2) , . . . , X(m−1) , X(m)
+      For each choice of the knot t (t = X(1) , . . . , X(m−1) ) we consider a pair of functions
+                                                 (
+                                                     x − t if x > t
+                                   (x − t)+ =
+                                                     0      otherwise
+
+and                                             (
+                                                 t−x          if t > x
+                                     (t − x)+ =
+                                                 0            otherwise
+   For this pair, we consider two new functions B0 (x)(x − t)+ and B0 (x)(t − x)+ and regress
+Y on B0 (x), B0 (x)(x − t)+ , B0 (x)(t − x)+ .
+   We minimize
+                 Xh                                                                   i2
+                      Yi − a0 B0 (xi ) − a1 B0 (xi )(xi − t)+ − a2 B0 (xi )(t − xi )+
+
+w.r.t. a0 , a1 and a2 and compute the corresponding RSS.
+    Finally, we shall choose the value of t that minimizes the residual SS. For instance if t = X(k)
+then we take B1 (x) = B0 (x)(x − X(k) )+ & B2 (x) = B0 (x)(X(k) − x)+
+
+                                  B0 (x) −→ {B0 (x), B1 (x), B2 (x)}
+
+                                                      1
+WO7                                                                                      Statistical Learning-I
+
+
+
+
+2     Forward Step Continuation & Multivariate Case
+
+Suppose that at some stage, we have m many basis functions
+                                            B0 (x), . . . , Bm (x).
+At the next stage for all possible choices of t, we consider the pair (x − t)+ & (t − x)+ as before
+
+                                            B0 (x)
+                                            B1 (x)         (x − t)+
+                                              ..           (t − x)+
+                                               .
+                                           Bm (x)
+      For each j = 0, 1, . . . , m we consider two new functions Bj (x)(x − t)+ and Bj (x)(t − x)+
+      and compute the RSS for a model with (m + 1) + 2 many basis functions
+                              {B0 , . . . , Bm , Bs (x)(t − x)+ , Bs (x)(x − t)+ }
+We do this for all choices of s and t and finally consider the one leading to the lowest RSS.
+  We proceed in this way and stop when the reduction in RSS is not significant.
+
+2.1     Multivariate Case
+For the multivariate case, the procedure remains almost the same.
+   There we start with B0 (x) ∼ 1 as before.
+   At the next step, we have several choices for the pair:
+                                           
+                             (xj − x(i) )+     for i = 2, . . . , n − 1
+                             (x(i) − xj )+     j = 1, 2, . . . , p
+      For each of these pairs, we compute the RSS by minimizing
+              Xh                                                                              i2
+                   Yn − a0 B0 (xn ) − a1 B0 (xj )(xjn − xj(i) )+ − a2 B0 (xj )(xj(i) − xjn )+
+
+w.r.t. a0 , a1 and a2 .
+    Finally we choose the pair leading to the lowest RSS.
+    Also, when we have m + 1 many elements in the basis, we consider
+                                                            
+                                      Bs (x) (xj − xj(i) )+
+                                      Bs (x) (xj(i) − xj )+
+as the possible pair of functions and compute the RSS for the model based on (m + 1) + 2 many
+basis functions.
+    We do this for all choices of s (s = 0, 1, . . . , m), j (j = 1, . . . , p), and i (i = 2, 3, . . . , n − 1)
+and finally select the one which gives the lowest RSS.
+    We proceed this way until the reduction in RSS after adding two new functions is negligible.
+
+
+                                                       2
+WO7                                                                                                      Statistical Learning-I
+
+
+
+    Interaction / Degree control
+    Sometimes, we put an upper bound on the order of interaction (or the degree of the poly-
+    nomial).
+
+
+
+
+3     Backward Deletion & Classification / Regression Setup
+
+After choosing the set of basis functions among many models we often use the backward deletion
+method for getting parsimonious models. During backward deletion, we get a nested sequence
+of models and one of them is finally chosen using an appropriate criterion.
+
+                        Classification                                                   Regression
+                                                                                    (X1 , y1 ), . . . , (Xn , yn )
+    (X1 , y1 ), . . . , (Xn , yn )
+    c1 , c2 , . . . , cn ∈ {1, 2, . . . , J}                         y1 , . . . , yn ∈ R
+    A,B,. . . T                                                      real-valued
+    δ : Rd → {1, 2, . . . , J}                                       Aim: f : Rd → R
+    x ∈ Rd , δ(x) ∈ {1, . . . , J}                                   x ∈ Rd , f (x) ∈ R
+    class label                                                      response value
+    L(c, δ): loss function                                           L(y, f ): loss function
+    R(f ) = E[L(c, δ(x))]                                            Risk(f ) = E[L(y, f (x))]
+                                                                     e.g. E(Y − f (x))2 sq. error loss
+                     
+    e.g. E 1{c̸=δ(x)}
+    = P (δ(x) ̸= c)                                                  E|Y − f (x)| absolute error loss
+
+3.1      Parametric Classifier (Two-class)
+Consider a parametric classifier for a two-class problem
+
+                                           (x1 , 1), (x2 , 1), (x3 , 2), . . . , (xn , 2)
+
+                                                   c ∈ {1, 2}, δ ∈ {1, 2}
+                                                        (
+                                                           1 if α + βx > 0
+                                                 δ(x) =
+                                                           2 if α + βx < 0
+(consider a problem with one feature variable)
+
+                                                                 3
+WO7                                                                                       Statistical Learning-I
+
+
+
+                                                               
+                                            Risk = E 1{c̸=δ(x)}
+                                       (
+                                        1      f1 ← density for class 1
+                                     c
+                                        2      f2 ← density for class 2
+       Risk(δ) = P (δ(x) ̸= c) = P (c = 1)P (δ(x) ̸= 1 | c = 1) + P (c = 2)P (δ(x) ̸= 2 | c = 2)
+
+3.2     Parametric Regression
+Consider a parametric regression problem where we have only one predictor variable X and
+model we consider
+                                      f (x) = α + βx
+                              Risk = E[Y − f (x)]2 = E[Y − α − βx]2
+In practice, we minimize an empirical analog of the risk
+                      1X                                              X
+                        (yi − α − βxi )2          or minimize          (yi − α − βxi )2
+                      n
+
+
+
+
+4     Risk Expressions and Empirical Risk
+                                     Z                          Z
+                             = π1              f1 (x) dx + π2             f2 (x) dx
+                                     δ(x)̸=1                    δ(x)̸=2
+
+
+
+Risk(δ) = P (δ(x) ̸= c) = P (δ(x) = 1, c = 2)+P (δ(x) = 2, c = 1) = P (α+βx > 0, c = 2)+P (α+βx ≤ 0, c = 1)
+
+      An empirical version of the risk:
+   n2                   n1                    n1                n2
+n2 X                 n1 X                  1 hX                 X               i
+      1{α+βx2i > 0}+       1{α+βx1i ≤ 0} =       1{α+βx1i ≤ 0}+    1{α+βx2i > 0}
+n                    n                     n
+      i=1                      i=1                              i=1                   i=1
+
+
+
+                                                       4
+WO7                                                                                               Statistical Learning-I
+
+
+    Total number of misclassifications.
+    It is usually very difficult to minimize this non-convex objective function.
+
+
+
+
+5   Two-Class Classification Risk (0-1 Loss)
+
+In a two-class classification problem, if we use the 0-1 loss function, the risk (i.e. the expected
+loss) of a classifier δ is given by
+                                           P (δ(X) ̸= c).
+   If π1 and π2 are the prior probabilities of the two classes and f1 and f2 are their density
+functions, this can be expressed as
+
+            P (δ(X) ̸= c) = P (δ(X) = 2, c = 1) + P (δ(X) = 1, c = 2)
+                             = P (c = 1)P (δ(X) = 2 | c = 1) + P (c = 2)P (δ(X) = 1 | c = 2)
+                                  Z                       Z
+                             = π1          f1 (x) dx + π2         f2 (x) dx.
+                                       x:δ(x)=2                    x:δ(x)=1
+
+    An empirical version of this risk is given by
+     n1                     n2                     n1                 n2
+n1 1 X                 n2 1 X                   1 hX                  X                i
+  ·     I{δ(xi1 ) = 2}+ ·      I{δ(xi2 ) = 1} =       I{δ(xi1 ) = 2}+    I{δ(xi2 ) = 1} ,
+n n1                   n n2                     n
+       i=1                                  i=1                             i=1                   i=1
+
+the total proportion of misclassification.
+    Even for a simple classification method(eg linear classificaton) it may not be computationally
+feasible to minimize the empirical version of the risk over a collection of classifiers in that class.
+This is mainly because this empirical version is not a convex function.
+    Here one can think of minimizing
+                          Z                        Z
+                       π1           f1 (x) dx + π2         f2 (x) dx over δ.
+                                x:δ(x)=2                        x:δ(x)=1
+            Z                          Z                       n    Z                        o     Z
+     = π1             f1 (x) dx + π2             f2 (x) dx = π1 1 −                 f1 (x) dx + π2           f2 (x) dx
+             R2 (δ)                     R1 (δ)                             R1 (δ)                   R1 (δ)
+
+
+
+                                                            5
+WO7                                                                                 Statistical Learning-I
+
+                                         Z
+                                                                       
+                                = π1 +             π2 f2 (x) − π1 f1 (x) dx.
+                                         R1 (δ)
+
+      This risk is minimized when
+                                   n                 π1 f1 (x)               π2 f2 (x)      o 
+R1 (δ) = x : π1 f1 (x) > π2 f2 (x) = x :                             >                        = x : p(1 | x) > p(2 | x)
+                                               π1 f1 (x) + π2 f2 (x)   π1 f1 (x) + π2 f2 (x)
+(posterior probability of class 1).
+
+
+
+
+    Example, Defective Items
+    Company → Machine I → Machine II
+
+
+    • Machine I manufactures 60% of its products.
+    • 20% of the items produced by Machine I are defective.
+    • 30% of the items produced by Machine II are defective.
+
+    Purchased a pack of 20 items (5 defective, 15 non-defective) all handled by one machine.
+    Which machine is more likely to be the manufacturer?
+
+
+6     Bayes Classifier – Machine Example & Lifetime Example
+
+6.1     Defective Pack Example
+Let X = number of defectives in a pack of 20.
+
+                              P (M1 ) = 0.6, P (M2 ) = 0.4    (π1 , π2 )
+                                                          
+                                                           20
+                      X | M1 ∼ Bin(20, 0.2),    f1 (x) =      (0.2)x (0.8)20−x
+                                                           x
+                                                          
+                                                           20
+                      X | M2 ∼ Bin(20, 0.3),    f2 (x) =      (0.3)x (0.7)20−x
+                                                           x
+                                      P (M1 )P (X = 5 | M1 )          π1 f1 (5)
+                   P (M1 | X = 5) =                          =
+                                            P (X = 5)          π1 f1 (5) + π2 f2 (5)
+      We assign the pack (here class X = 5) to the first class (M1 ) if
+
+                                             π1 f1 (5) > π2 f2 (5).
+
+                                                       6
+WO7                                                                            Statistical Learning-I
+
+
+      Had x been the number of defectives, it would have been classified to M1 if
+
+                                        π1 f1 (x) > π2 f2 (x).
+
+ Bayes classifier / Optimal classifier / Oracle classifier
+
+                                    δBayes (x) = arg max πi fi (x)
+                                                       i=1,2
+
+
+
+6.2     Lifetime Bulbs Example
+• Company: 70% Type A – lifetime follows Exp with mean 2000 hrs.
+
+• 30% Type B – lifetime follows Exp with mean 3000 hrs.
+
+Purchased two bulbs of the same type. Observed their life times: 2500 hrs & 2700 hrs respec-
+tively.
+
+                         X = (X1 , X2 ) : lifetimes of two bulbs (feature vector)
+                                  1 −x1 /2000        1 −x2 /2000  1 2 − 1 (x1 +x2 )
+                f1 (x1 , x2 ) =      e           ·      e        =           e 2000
+                                2000               2000                2000
+                                                    1 2      1
+                                   f2 (x1 , x2 ) =         e− 3000 (x1 +x2 )
+                                                     3000
+                                             π1 = 0.7, π2 = 0.3
+
+
+                                   π1 f1 (x1 , x2 ) > π2 f2 (x1 , x2 )
+leads to a linear decision boundary in the (x1 + x2 ) plane.
+    Bayes rule:
+                                                                      πi fi (x)
+                δ(x) = arg max πi fi (x) = arg max p(i | x) = arg max P
+                            i                   i                  i   j πj fj (x)
+
+   In a two-class classification problem, the Bayes risk (i.e. risk of the Bayes classifier) cannot
+exceed min{π1 , π2 }. Can it reach the upper bound?
+
+
+
+
+                                                   7
+WO7                                                                                  Statistical Learning-I
+
+
+7     Properties of the Bayes Rule
+
+7.1     Boundedness of Density Ratios
+
+
+
+
+                                            q ∼ Cauchy(0, 1)
+Suppose fq(x)
+          (x)
+              < K (K > 1). There exists K0 such that f (x) ≤ K0 q(x) ∀x. Then
+
+                                        1              K0
+                                             f1 (x) ≤        f2 (x)
+                                      K0 + 1          K0 + 1
+(with appropriate priors π1 , π2 ).
+
+7.2     Example with Uniform Densities
+                            (                                     (
+                             1 0≤x≤1                               1/2   0≤x≤2
+                   f1 (x) =                              f2 (x) =
+                             0 otherwise                           0     otherwise
+Take (π1 , π2 ) with π2 > 2/3 (i.e. π1 < 1/3).
+
+7.3     Is the Bayes Rule Unique?
+                                        (
+                                         1 if π1 f1 (x) ≥ π2 f2 (x)
+                                 δ(x) =
+                                         2 if π1 f1 (x) < π2 f2 (x)
+      With π1 = 1/3, π2 = 2/3:
+
+                                       Region    π1 f1 (x)   π2 f2 (x)
+                                        (0, 1)     1/3         1/3
+                                        (1, 2)       0         1/3
+
+
+
+
+                                                     8
+WO7                                                                               Statistical Learning-I
+
+
+      Possible rules:
+                                                (
+                                                 1     x≤1
+                                       δ1 (x) =
+                                                 2     x>1
+                                                (
+                                                 1     x ≤ 0.5
+                                       δ2 (x) =
+                                                 2     x > 0.5
+                                                (
+                                                 1     x ≤ 0.1
+                                       δ3 (x) =
+                                                 2     x > 0.1
+
+                                         P (0.5 < X < 1) =
+
+                                                        
+                                      P δ1 (X) ̸= δ2 (X) > 0
+Hence the Bayes classifier is not unique.
+
+7.4     Gaussian Case (Equal Covariance)
+                                f1 ∼ N (µ1 , Σ),       f2 ∼ N (µ2 , Σ)
+ π1 f1 (x) > π2 f2 (x) ⇐⇒   log π1 − 12 (x − µ1 )⊤ Σ−1 (x − µ1 ) > log π2 − 21 (x − µ2 )⊤ Σ−1 (x − µ2 )
+
+ Property
+ Show that when the priors are equal, i.e. π1 = π2 = 1/2, the risk of this classifier is a
+ decreasing function of the Mahalanobis distance
+                                q
+                                  (µ1 − µ2 )⊤ Σ−1 (µ1 − µ2 ).
+
+
+                                            End of notes
+
+
+
+
+                                                   9
+

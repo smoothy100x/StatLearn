@@ -1,0 +1,1750 @@
+{
+  "design": "Fixed models; all new controls and repeated validations use only the original 640 training samples. Original test scores are not retuned.",
+  "classes": [
+    "BRCA",
+    "COAD",
+    "KIRC",
+    "LUAD",
+    "PRAD"
+  ],
+  "fixed_models": [
+    "linear_svm_all_C0.01",
+    "regularized_lda_all_lambda0.1",
+    "random_forest_leaf1"
+  ],
+  "true_label_control": [
+    {
+      "name": "linear_svm_all_C0.01",
+      "correct": 127,
+      "n_validation": 128,
+      "accuracy": 0.9921875,
+      "balanced_accuracy": 0.9958333333333332,
+      "confusion_matrix": [
+        [
+          47,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ]
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ]
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 127,
+      "n_validation": 128,
+      "accuracy": 0.9921875,
+      "balanced_accuracy": 0.9913043478260869,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          22,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ]
+    }
+  ],
+  "shuffled_training_label_controls": [
+    {
+      "name": "linear_svm_all_C0.01",
+      "correct": 16,
+      "n_validation": 128,
+      "accuracy": 0.125,
+      "balanced_accuracy": 0.08478260869565217,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          4,
+          14,
+          12
+        ],
+        [
+          2,
+          0,
+          2,
+          2,
+          6
+        ],
+        [
+          11,
+          5,
+          0,
+          3,
+          4
+        ],
+        [
+          7,
+          3,
+          8,
+          4,
+          1
+        ],
+        [
+          6,
+          5,
+          8,
+          3,
+          0
+        ]
+      ],
+      "seed": 0,
+      "changed_training_labels": 408
+    },
+    {
+      "name": "linear_svm_all_C0.01",
+      "correct": 39,
+      "n_validation": 128,
+      "accuracy": 0.3046875,
+      "balanced_accuracy": 0.23733530961791832,
+      "confusion_matrix": [
+        [
+          23,
+          2,
+          3,
+          14,
+          6
+        ],
+        [
+          2,
+          0,
+          3,
+          6,
+          1
+        ],
+        [
+          8,
+          6,
+          2,
+          5,
+          2
+        ],
+        [
+          3,
+          2,
+          6,
+          8,
+          4
+        ],
+        [
+          4,
+          4,
+          5,
+          3,
+          6
+        ]
+      ],
+      "seed": 1,
+      "changed_training_labels": 387
+    },
+    {
+      "name": "linear_svm_all_C0.01",
+      "correct": 32,
+      "n_validation": 128,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.24675559947299078,
+      "confusion_matrix": [
+        [
+          11,
+          3,
+          13,
+          16,
+          5
+        ],
+        [
+          3,
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          4,
+          3,
+          5,
+          2,
+          9
+        ],
+        [
+          3,
+          3,
+          5,
+          8,
+          4
+        ],
+        [
+          6,
+          0,
+          9,
+          1,
+          6
+        ]
+      ],
+      "seed": 2,
+      "changed_training_labels": 383
+    },
+    {
+      "name": "linear_svm_all_C0.01",
+      "correct": 31,
+      "n_validation": 128,
+      "accuracy": 0.2421875,
+      "balanced_accuracy": 0.19454874835309618,
+      "confusion_matrix": [
+        [
+          17,
+          9,
+          5,
+          9,
+          8
+        ],
+        [
+          3,
+          0,
+          4,
+          0,
+          5
+        ],
+        [
+          11,
+          3,
+          2,
+          3,
+          4
+        ],
+        [
+          4,
+          3,
+          4,
+          7,
+          5
+        ],
+        [
+          7,
+          4,
+          1,
+          5,
+          5
+        ]
+      ],
+      "seed": 3,
+      "changed_training_labels": 396
+    },
+    {
+      "name": "linear_svm_all_C0.01",
+      "correct": 23,
+      "n_validation": 128,
+      "accuracy": 0.1796875,
+      "balanced_accuracy": 0.15401844532279313,
+      "confusion_matrix": [
+        [
+          12,
+          8,
+          9,
+          6,
+          13
+        ],
+        [
+          4,
+          1,
+          2,
+          1,
+          4
+        ],
+        [
+          7,
+          1,
+          6,
+          2,
+          7
+        ],
+        [
+          2,
+          4,
+          4,
+          3,
+          10
+        ],
+        [
+          14,
+          2,
+          0,
+          5,
+          1
+        ]
+      ],
+      "seed": 4,
+      "changed_training_labels": 395
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 31,
+      "n_validation": 128,
+      "accuracy": 0.2421875,
+      "balanced_accuracy": 0.15220685111989457,
+      "confusion_matrix": [
+        [
+          26,
+          0,
+          6,
+          11,
+          5
+        ],
+        [
+          5,
+          0,
+          0,
+          3,
+          4
+        ],
+        [
+          18,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          12,
+          0,
+          8,
+          3,
+          0
+        ],
+        [
+          15,
+          0,
+          5,
+          1,
+          1
+        ]
+      ],
+      "seed": 0,
+      "changed_training_labels": 408
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 49,
+      "n_validation": 128,
+      "accuracy": 0.3828125,
+      "balanced_accuracy": 0.2604907773386035,
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          4,
+          4,
+          3
+        ],
+        [
+          9,
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          16,
+          1,
+          2,
+          2,
+          2
+        ],
+        [
+          9,
+          0,
+          6,
+          5,
+          3
+        ],
+        [
+          8,
+          0,
+          7,
+          2,
+          5
+        ]
+      ],
+      "seed": 1,
+      "changed_training_labels": 387
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 39,
+      "n_validation": 128,
+      "accuracy": 0.3046875,
+      "balanced_accuracy": 0.21763833992094864,
+      "confusion_matrix": [
+        [
+          27,
+          1,
+          9,
+          8,
+          3
+        ],
+        [
+          7,
+          0,
+          0,
+          2,
+          3
+        ],
+        [
+          15,
+          0,
+          3,
+          1,
+          4
+        ],
+        [
+          11,
+          0,
+          4,
+          7,
+          1
+        ],
+        [
+          17,
+          0,
+          3,
+          0,
+          2
+        ]
+      ],
+      "seed": 2,
+      "changed_training_labels": 383
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 38,
+      "n_validation": 128,
+      "accuracy": 0.296875,
+      "balanced_accuracy": 0.20027997364953887,
+      "confusion_matrix": [
+        [
+          29,
+          1,
+          4,
+          8,
+          6
+        ],
+        [
+          7,
+          0,
+          3,
+          0,
+          2
+        ],
+        [
+          17,
+          1,
+          2,
+          1,
+          2
+        ],
+        [
+          12,
+          1,
+          3,
+          4,
+          3
+        ],
+        [
+          13,
+          1,
+          1,
+          4,
+          3
+        ]
+      ],
+      "seed": 3,
+      "changed_training_labels": 396
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 37,
+      "n_validation": 128,
+      "accuracy": 0.2890625,
+      "balanced_accuracy": 0.18173583662714096,
+      "confusion_matrix": [
+        [
+          31,
+          1,
+          7,
+          3,
+          6
+        ],
+        [
+          8,
+          0,
+          1,
+          0,
+          3
+        ],
+        [
+          15,
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          12,
+          0,
+          3,
+          2,
+          6
+        ],
+        [
+          21,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "seed": 4,
+      "changed_training_labels": 395
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 44,
+      "n_validation": 128,
+      "accuracy": 0.34375,
+      "balanced_accuracy": 0.18333333333333332,
+      "confusion_matrix": [
+        [
+          44,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          3,
+          0,
+          0,
+          1,
+          8
+        ],
+        [
+          23,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          23,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          19,
+          0,
+          2,
+          1,
+          0
+        ]
+      ],
+      "seed": 0,
+      "changed_training_labels": 408
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 49,
+      "n_validation": 128,
+      "accuracy": 0.3828125,
+      "balanced_accuracy": 0.22386363636363638,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          23,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          23,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          0,
+          3,
+          0,
+          4
+        ]
+      ],
+      "seed": 1,
+      "changed_training_labels": 387
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 48,
+      "n_validation": 128,
+      "accuracy": 0.375,
+      "balanced_accuracy": 0.20452898550724638,
+      "confusion_matrix": [
+        [
+          47,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          23,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          22,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          22,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seed": 2,
+      "changed_training_labels": 383
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 46,
+      "n_validation": 128,
+      "accuracy": 0.359375,
+      "balanced_accuracy": 0.19166666666666668,
+      "confusion_matrix": [
+        [
+          46,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          11,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          22,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          23,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "seed": 3,
+      "changed_training_labels": 396
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 42,
+      "n_validation": 128,
+      "accuracy": 0.328125,
+      "balanced_accuracy": 0.175,
+      "confusion_matrix": [
+        [
+          42,
+          0,
+          3,
+          0,
+          3
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          23,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          1,
+          0,
+          4
+        ],
+        [
+          22,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "seed": 4,
+      "changed_training_labels": 395
+    }
+  ],
+  "course_model_repeated_validation": [
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 0
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 1
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 127,
+      "n_validation": 128,
+      "accuracy": 0.9921875,
+      "balanced_accuracy": 0.9913043478260869,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 2
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 3
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 4
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 5
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 6
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 7
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 8
+    },
+    {
+      "name": "regularized_lda_all_lambda0.1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 9
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 127,
+      "n_validation": 128,
+      "accuracy": 0.9921875,
+      "balanced_accuracy": 0.9913043478260869,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 0
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 126,
+      "n_validation": 128,
+      "accuracy": 0.984375,
+      "balanced_accuracy": 0.9826086956521738,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          22,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 1
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 127,
+      "n_validation": 128,
+      "accuracy": 0.9921875,
+      "balanced_accuracy": 0.9913043478260869,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 2
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 127,
+      "n_validation": 128,
+      "accuracy": 0.9921875,
+      "balanced_accuracy": 0.9913043478260869,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 3
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 4
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 5
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 6
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 7
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 8
+    },
+    {
+      "name": "random_forest_leaf1",
+      "correct": 128,
+      "n_validation": 128,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22
+        ]
+      ],
+      "repeat": 9
+    }
+  ],
+  "implementation_checks": {
+    "high_dimensional_synthetic_matches_sklearn": true,
+    "real_data_pca_lda_matches_independent_sklearn": true,
+    "independent_reference_correct": 160
+  },
+  "permutation_note": "Five shuffled-training-label negative controls per model; these are sanity checks, not a formal permutation p-value test.",
+  "warnings": []
+}

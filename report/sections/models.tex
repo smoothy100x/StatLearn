@@ -1,0 +1,109 @@
+\section{Statistical Models}
+\subsection{Common notation and the baseline}
+Let the fitting data be $\{(x_i,y_i)\}_{i=1}^{n}$, with $K=5$ classes and class sizes $n_c$. The notation $x_i$ below denotes the representation supplied to a classifier: scaled genes for regularized LDA, PCA scores for the Gaussian PCA models, and filtered expression values for trees. The empirical prior is $\widehat\pi_c=n_c/n$. Within each fitting set, estimates are calculated anew.
+
+The majority baseline predicts the most frequent fitting class for every observation. BRCA is the majority in this experiment. Its test accuracy is $60/161=37.27\%$, and macro-F1 is 0.1086. Its purpose is to show the gain achieved by learning from expression measurements. Because four class recalls are zero, its apparently nontrivial accuracy should not be mistaken for useful five-class discrimination.
+
+\subsection{PCA followed by ordinary LDA}
+LDA assumes class-conditional multivariate normal distributions with distinct means but a shared covariance. The fitting mean and pooled maximum-likelihood covariance are
+\begin{align}
+ \widehat\mu_c&=\frac{1}{n_c}\sum_{i:y_i=c}x_i,\\
+ S&=\frac{1}{n}\sum_{c=1}^{K}\sum_{i:y_i=c}
+ (x_i-\widehat\mu_c)(x_i-\widehat\mu_c)^\top.
+\end{align}
+The course uses the denominator $n$; the unbiased alternative would use $n-K$. The classifier chooses the largest linear discriminant score,
+\begin{equation}
+ \delta_c(x)=x^\top S^{-1}\widehat\mu_c
+ -\frac12\widehat\mu_c^\top S^{-1}\widehat\mu_c
+ +\log\widehat\pi_c.
+\label{eq:lda}
+\end{equation}
+This is a multiclass Gaussian formulation of linear discrimination~\cite{course,fisher}. The shared quadratic term cancels in comparisons between classes, leaving linear decision boundaries.
+
+For ordinary LDA in this study, $x$ contains PCA scores. This addresses singularity before the covariance is estimated. CV selects 20 components and $\lambda=0$: this is genuinely ordinary LDA after PCA, distinct from the regularized LDA below. Both scaling and PCA are linear transformations, so the resulting classification boundaries also remain linear functions of the original supplied features.
+
+PCA reduces the dimension used by the classifier, but does not guarantee that the discarded directions are irrelevant to class labels. The comparison with all-gene regularized LDA therefore assesses two different ways to handle high dimensionality: compress the representation, or stabilize a covariance estimate without that compression.
+
+\subsection{Regularized LDA on all retained genes}
+The pooled covariance in the full expression representation has rank at most $n-K$. For the final fitting set, this bound is 635, far below 20,254. An ordinary inverse is therefore unavailable. Week 9 addresses this by replacing $S$ with
+\begin{equation}
+ A=S+\lambda I_p,\qquad \lambda>0.
+\label{eq:ridge}
+\end{equation}
+Equation~\eqref{eq:lda} then uses $A^{-1}$ instead of $S^{-1}$. Adding $\lambda$ to each covariance eigenvalue stabilizes directions with small estimated variance. The classifier remains linear. The selected value is $\lambda=0.1$ on standardized genes. The model is not automatic covariance shrinkage: it implements the identity shift specified in the notes~\cite{course}.
+
+A direct dense covariance matrix would contain approximately 410 million entries and require about 3.28 GB in double precision before factorization or copies. The implementation avoids constructing it. Let $R$ contain centered within-class residuals divided by $\sqrt n$, so that $S=R^\top R$. With $M$ collecting class means as columns, the Woodbury identity gives
+\begin{align}
+ G&=RR^\top+\lambda I_n,\\
+ A^{-1}M&=\lambda^{-1}\bigl(M-R^\top G^{-1}RM\bigr).
+\label{eq:woodbury}
+\end{align}
+The required solve is at most $640\times640$, whose dense storage is about 3.28 MB. This is an algebraic implementation of the same estimator, rather than a new statistical model. A positive-definite linear solve is used in place of explicitly forming an inverse. The resulting coefficients and intercepts were checked against an independent dense reference on a synthetic high-dimensional problem.
+
+\subsection{PCA followed by QDA}
+QDA relaxes LDA's common-covariance assumption. Each class uses its own maximum-likelihood covariance,
+\begin{equation}
+ S_c=\frac{1}{n_c}\sum_{i:y_i=c}
+ (x_i-\widehat\mu_c)(x_i-\widehat\mu_c)^\top,
+\end{equation}
+and receives score
+\begin{equation}
+ q_c(x)=\log\widehat\pi_c-\frac12\log|S_c|
+ -\frac12(x-\widehat\mu_c)^\top S_c^{-1}(x-\widehat\mu_c).
+\label{eq:qda}
+\end{equation}
+The covariance-specific quadratic terms do not cancel, permitting curved boundaries. Class covariances require more information than a shared covariance, which can make QDA variable when class samples are limited. PCA is therefore especially important here. CV selects ten components for ordinary QDA.
+
+The implementation uses Cholesky factorization to evaluate the quadratic forms and log determinants. No hidden pseudoinverse or additional automatic shrinkage is introduced. The feature count for every ordinary-QDA candidate remains below the smallest fitting class size. This controls a structural invertibility problem, although it does not by itself guarantee that every covariance estimate will be statistically stable.
+
+\subsection{PCA followed by regularized QDA}
+Regularized QDA replaces the class covariance in Eq.~\eqref{eq:qda} with
+\begin{equation}
+ S_{c,\lambda}=S_c+\lambda I_d.
+\end{equation}
+This is the identity-shift version developed in the course, not a separately fitted mixture of pooled and class covariance matrices. It retains class-specific dispersion while limiting the influence of very small estimated eigenvalues. CV selects ten PCA components and $\lambda=0.1$.
+
+Figure~\ref{fig:geometry} illustrates how shared, class-specific, and stabilized covariance assumptions affect boundaries on deliberately synthetic two-dimensional data. The illustration is explanatory: the displayed points and boundaries are not TCGA samples, and no classifier in the actual comparison is evaluated through a two-dimensional surrogate of its full prediction rule.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{gaussian_geometry.pdf}
+\caption{Synthetic illustration of Gaussian discriminant rules, using identical toy observations in all panels. Shared covariance produces linear pairwise boundaries; class covariance permits curvature; an identity shift changes the QDA geometry. This is a conceptual example and contributes no observations to the reported cancer-classification results.}
+\label{fig:geometry}
+\end{figure*}
+
+\subsection{Nearest-neighbor classification}
+The $k$-nearest-neighbor rule assigns the class represented most often among the $k$ closest fitting observations~\cite{knn}. With Euclidean distance, this is
+\begin{equation}
+ \widehat y(x)=\argmax_c\sum_{i\in\mathcal N_k(x)}\mathbf1\{y_i=c\}.
+\end{equation}
+All neighbors receive equal weight. Standardization prevents a gene's measurement scale from automatically dominating distance. CV compares the full scaled-gene space against several PCA spaces and selects $k=3$ using all retained genes.
+
+Unlike Gaussian discriminant analysis, $k$NN does not estimate a covariance model or a parametric decision boundary. Prediction instead depends on local reference samples. Its success is therefore informative: strong classification is not confined to the assumptions of a particular Gaussian estimator. Its limitations include storage of fitting observations, prediction-time distance computation, and possible sensitivity to irrelevant dimensions or uneven local density.
+
+\subsection{Kernel density classification}
+The course's kernel density classifier estimates a density separately for each class and combines it with the class prior. It should not be confused with kernel Fisher discriminant analysis. For Gaussian kernel $\phi_d$ and bandwidth $h$,
+\begin{equation}
+ \widehat f_c(x)=\frac{1}{n_ch^d}\sum_{i:y_i=c}
+ \phi_d\!\left(\frac{x-x_i}{h}\right),
+\end{equation}
+and the assigned class maximizes $\log\widehat\pi_c+\log\widehat f_c(x)$~\cite{kde,course}. Log-density calculations avoid numerical underflow when densities are very small. A common bandwidth is used across classes.
+
+Density estimation becomes difficult in a high-dimensional space, so the declared candidates use PCA. CV selects twenty components and $h=10$. This bandwidth is expressed in the unwhitened PCA coordinate system and is not a scale-free biological parameter. A very small bandwidth emphasizes individual reference observations, whereas a large bandwidth smooths the class distributions more strongly. Classification CV chooses among the declared values rather than inferring bandwidth from the test scores.
+
+\subsection{A classification tree and pruning}
+A classification tree recursively divides the feature space using rules of the form $x_j\le t$. Splits are chosen to reduce weighted Gini impurity, where a node with class proportions $p_c$ has impurity $1-\sum_c p_c^2$. Each terminal region predicts its most common fitting class. The resulting rule is nonlinear in the supplied features and can be inspected as a sequence of gene-threshold decisions.
+
+The search includes minimum leaf sizes and a cost-complexity pruning penalty. In general, pruning balances fitted impurity against the number of terminal nodes. Here CV selects $\alpha=0$ and minimum leaf size 1. The final selected tree is therefore \emph{unpruned}; describing it as a pruned final model would be inaccurate. It has depth 6 and eight leaves. Individual tree thresholds use anonymous gene indices, so interpretability of the rule does not yet establish biological meaning for those indices.
+
+\subsection{Bagged trees and random forests}
+Bagging generates bootstrap replicates of the fitting observations, fits an unpruned tree to each replicate, and aggregates their class predictions~\cite{bagging}. In this study, each bagged-tree split considers every available gene. The selected ensemble has 100 trees and minimum leaf size 1. Its purpose is to reduce sensitivity to individual sample splits through averaging of unstable tree decisions.
+
+Random forests add feature randomness: each split considers only a randomly selected subset of features~\cite{forest}. The selected forest has 300 bootstrap trees, minimum leaf size 1, and approximately $\sqrt p$ candidate features per split. Neither ensemble uses PCA, a depth cap, nor cost-complexity pruning.
+
+Both course ensembles use literal hard voting:
+\begin{equation}
+ \widehat y(x)=\argmax_c\sum_{b=1}^{B}\mathbf1\{T_b(x)=c\}.
+\end{equation}
+Ties are resolved using alphabetical class order. This matches the voting description in the notes. An earlier project forest used the library's probability averaging; those historical artifacts are retained separately. The selected hard-vote and probability-average implementations agree on this test set, but their equivalence is not assumed in general.
+
+The bagging and forest ensemble sizes differ because they were fixed under a computational budget. Their results form a practical classifier comparison, not an experiment that isolates the causal effect of feature randomness while holding every other design choice constant.

@@ -1,0 +1,50 @@
+\partinfo{3}{Discriminant analysis}{Models}{\SpeakerC}
+
+\slide{Gaussian discriminant classifiers}{
+ \atp{15}{52}{290}{\bodytext{Estimate each class's center and covariance, then predict the class with the largest posterior score.}}
+ \atp{26}{85}{270}{\centering\color{Accent}\Type{29}{35}$\displaystyle \widehat{y}(x)=\arg\max_c\;\widehat{\pi}_c\,\widehat{p}(x\mid c)$}
+ \rect{15}{112}{289}{.48}{Line}
+ \atp{20}{122}{130}{\stackitem{Class prior}{Training proportion $\widehat{\pi}_c$.}}
+ \atp{169}{122}{129}{\stackitem{Class likelihood}{Gaussian density $\widehat{p}(x\mid c)$.}}
+}
+
+\slide{LDA and QDA decision boundaries}{
+ \chart{18}{48}{284}{toy_boundaries.pdf}
+ \atp{17}{151}{287}{\captiontext{Illustrative two-class example with equal priors. Dashed lines show equal class scores.}}
+}
+
+\slide{Ordinary LDA with 20 components}{
+ \atp{15}{53}{90}{\metric{20}{principal components}}
+ \atp{126}{53}{177}{\bodytext{All classes share a pooled covariance. Each class has its own mean and prior.}}
+ \atp{126}{99}{176}{\midtext{Sharing the covariance gives linear decision boundaries in PCA space.}}
+ \rect{15}{136}{290}{.45}{Line}
+ \atp{15}{145}{283}{\captiontext{Course reference: multiclass LDA, W08. The PCA transform is fit within each training fold.}}
+}
+
+\slide{Regularized LDA on the gene features}{
+ \atp{16}{53}{134}{\bodytext{Fit class means and a shared covariance on the filtered, standardized genes.}}
+ \atp{169}{54}{131}{\centering\color{Accent}\Type{33}{38}$S_\lambda = S + \lambda I$\par\vspace{3mm}\midtext{\centering Selected $\lambda=0.1$}}
+ \rect{15}{101}{290}{.45}{Line}
+ \atp{16}{113}{134}{\stackitem{20,254 inputs}{The selected model uses the full retained gene representation.}}
+ \atp{167}{113}{134}{\stackitem{Smaller linear system}{An equivalent solve in sample space avoids forming the full gene covariance.}}
+}
+
+\slide{QDA with 10 components}{
+ \atp{16}{51}{280}{\bodytext{QDA estimates a separate covariance for each tumor class. Its boundaries can curve. We compare two versions in the same 10-component space.}}
+ \stepbox{16}{94}{133}{Ordinary QDA}{Estimate each class covariance $S_c$ in PCA space.}
+ \stepbox{164}{94}{140}{Regularized QDA}{Use $S_c+0.1I$ to stabilize each estimate.}
+ \atp{16}{149}{281}{\captiontext{Course reference: QDA and covariance regularization, W08 and W09.}}
+}
+
+\slide{Four discriminant configurations}{
+ \atp{16}{55}{288}{\tabletext
+ \begin{tabular*}{288mm}{@{\extracolsep{\fill}}llll@{}}
+ \toprule
+ Model & Input & Covariance & Ridge $\lambda$\\\midrule
+ PCA + LDA & 20 PCs & Pooled & 0\\
+ Regularized LDA & 20,254 scaled genes & Pooled & 0.1\\
+ PCA + QDA & 10 PCs & One per class & 0\\
+ PCA + reg. QDA & 10 PCs & One per class & 0.1\\\bottomrule
+ \end{tabular*}}
+ \atp{16}{126}{286}{\bodytext{These variants test two ways to estimate covariance with far more genes than samples.}}
+}

@@ -1,0 +1,277 @@
+LASSO & Coordinate Descent                                                                                        W03 L01 Notes
+
+
+1   LASSO when X ⊤ X = I
+
+Consider the case X ⊤ X = I.
+   In this case of LASSO, we minimize
+                                          n 
+                                          X              p
+                                                         X               2        p
+                                                                                   X
+                                  ∆=             yi −           βj xji        +λ         |βj |.                             (1)
+                                           i=1            j=1                      j=1
+
+
+Case βk > 0
+If βk > 0,
+                                      n n      p
+                                ∂∆    X         X              o
+                                    =    2 yi −   βj xji (−xki ) + λ.
+                                ∂βk
+                                           i=1                 j=1
+
+    Setting the derivative to zero:
+                                                  n                     p
+                                                                      n X
+                       ∂∆                         X                   X                            λ
+                           =0          ⇒      −          yi xki +               βj xji xki +         = 0.
+                       ∂βk                                                                         2
+                                                   i=1                i=1 j=1
+
+    Expanding the second summation,
+                                 n                  n                                  n
+                                 X                  X                                  X                 λ
+                  −β̂k,LS + βk         x2ki + β2             x2i xki + · · · + βp            xpi xki +     = 0.
+                                                                                                         2
+                                 i=1                i=1                                i=1
+                                                                              Pn
+    Since X ⊤ X = I, all cross-product terms vanish and                             2
+                                                                               i=1 xki = 1. Hence,
+
+                                                     λ                                       λ
+                                 β̂k,LS = βk +                 ⇒       βk = β̂k,LS −           .
+                                                     2                                       2
+
+                                                         λ                      λ
+                         β̂k,LASSO = β̂k,LS −                  if β̂k,LS >                   (βk > 0).
+                                                         2                      2
+
+Case βk < 0
+Similarly one can show that
+
+                                                     λ                             λ
+                        β̂k,LASSO = β̂k,LS +                  if β̂k,LS < −                  (βk < 0).
+                                                     2                             2
+
+Case βk = 0
+What if βk = 0? The condition 0 ∈ ∂∆(βk ) becomes
+
+                                                   λ                                     λ
+                                      β̂k,LS + c     =0           ⇒       β̂k,LS ≤         .
+                                                   2                                     2
+                                                             
+                                n
+                                X             p
+                                              X
+                   ∂0 (βk ) =         yi −         βj xji  (−xki ) + cλ              where c ∈ [−1, 1]
+                                i=1           j=1
+
+                                       = −2β̂k,LS + 2βk + cλ0 ∈ ∂0 (βk )
+                                               λ λ                    λ
+                                  ⇒ β̂k,LS + [− , ] ∋ 0 ⇒ |β̂k,LS | ≤
+                                               2 2                    2
+
+                                                                 1
+LASSO & Coordinate Descent                                                                        W03 L01 Notes
+
+
+
+
+Soft-thresholding rule
+Collecting the three cases we obtain the soft-thresholding estimator
+
+                                         − λ∗         if β̂k,LS > λ∗ ,
+                                 
+                                  β̂
+                                  k,LS
+                                 
+                                 
+                                                                                            λ
+                      β̂k,LASSO = β̂k,LS + λ∗         if β̂k,LS < −λ∗ ,              λ∗ =     .
+                                 
+                                                                                           2
+                                  0                   if β̂k,LS < λ∗ ,
+                                 
+
+
+
+LASSO estimates
+The objective function
+                                 n 
+                                 X            p
+                                              X              2        p
+                                                                       X
+                                       yi −         βj xij        +λ         |βj |
+                                 i=1          j=1                      j=1
+
+is the objective function of LASSO.
+    The value of λ can be chosen using cross-validation (CV).
+    So when X ⊤ X = I, the use of the penalty parameter λ gradually shrinks the magnitudes of
+the regression coefficients and eventually makes them zero (deletes the variable from the model) for
+higher values of λ.
+
+
+
+
+                                                       2
+LASSO & Coordinate Descent                                                                                             W03 L01 Notes
+
+
+How to compute the LASSO estimates if X ⊤ X ̸= I?
+We use the coordinate descent method for minimisation of the objective function. This is an
+                                                      (0)   (0)         (0)
+iterative algorithm. We start with initial estimates β1 , β2 , . . . , βp and update them iteratively.
+                                                                
+                                            x11 x21 · · · xp1
+                                           x12 x22 · · · xp2 
+                                    X= .
+                                                                
+                                                  ..   ..     .. 
+                                           ..     .      .    . 
+                                           x1n x2n · · · xpn
+                                    n 
+                                    X        Xp       2    Xp
+                                 ∆=     yi −    βj xij + 2λ    |βj |.
+                                      i=1            j=1                              j=1
+   In order to update the LASSO estimate for β1 we minimise
+                       n                       p  2            p        
+                                              (0)                      (0)
+                       X                        X                X
+                           yi − β1 x1i −     βj xji + 2λ |β1 | +     |βj | .
+                       i=1               j=2                     j=2
+
+
+  Define the partial residual
+                        n
+                        X                                              n
+                                                                       X                         n
+                                                                                                 X
+                              2(zi − β1 x1i )(−xi1 ) = −2                      zi x1i + 2β1            x21i
+                        i=1                                            i=1                       i=1
+
+
+   Then the problem reduces to
+                 n
+                                                                                                               (0)
+                 X                                                                                     X
+                   (zi − β1 xi1 )2 + 2λ|β1 |         (+λconst), where zi = yi −                               βj xji
+                 i=1                                                                                   j̸=1
+
+The derivative with respect to β1 (when β1 > 0) is
+                                     X               X
+                                  −2    zi xi1 + 2β1   x2i1 + 2λ.
+                                            i                          i
+
+Equating it with zero one gets
+                                         P
+                                  (1)           zi xi1 − λ                 X
+                                 β1 =           P 2               if                zi xi1 > λ.
+                                                    xi1
+                                         P
+                                                zi xii − λ                 X
+                                  β1 =          P 2              if                zi xii > λ.
+                                                    xii
+
+                                                        (1)
+   Similarly we can derive the expression for β1                 in the other two cases. Combining all three cases
+we obtain
+                                     P
+                                        zi xi1 − λ                         P
+                                                                      if           zi xi1 > λ,
+                                     
+                                     
+                                       P 2
+                                     
+                                     
+                                           xi1
+                                     P
+                                 (1)    zi x1i + λ
+                                β1 =    P 2                           if
+                                                                           P
+                                                                                   zi x1i < −λ,
+                                     
+                                     
+                                     
+                                           x1i
+                                     
+                                                                          P
+                                     0                               if           zi xi1 < λ.
+
+   When X ⊤ X = I we have           x2i1 = 1 and
+                                P
+                      X                  X            X (0) X
+                                zi x1i =     yi x1i −  βj     xji x1i = β̂1,LS ,
+                                                           j̸=1                i
+                                                                           |        {z    }
+                                                                                    =0
+
+
+                                                             3
+LASSO & Coordinate Descent                                                        W03 L01 Notes
+
+
+recovering the soft-thresholding rule of the previous section.
+    This coordinate-descent method works as long as the non-differentiable part of the objective
+function is separable.
+
+2     Nonparametric Regression
+
+
+
+
+Here we want a piecewise linear estimate which is continuous. We divide the whole range of x into
+several parts
+                           (−∞, t1 ), (t1 , t2 ), . . . , (tk−1 , tk ), (tk , +∞)
+and look for a function which is
+
+    i) linear on each (tj−1 , tj ),
+
+    ii) continuous at the knots t1 , . . . , tk .
+
+Such a function is called a linear spline.
+
+
+
+
+                                                    4
+LASSO & Coordinate Descent                                                                             W03 L01 Notes
+
+
+
+                         f (x)
+
+
+
+
+                             f
+                                                                                                 x
+                                        t1 ;       t2 ;           t3 ;           tk ;
+
+
+   A basis for linear splines is given by the truncated-power functions
+
+                        1,       x,     (x − t1 )+ ,       (x − t2 )+ ,       ...,      (x − tk )+ ,
+
+where the positive-part function is defined by
+                            (
+                             x−t               if x > t,
+                 (x − t)+ =                                       i.e.     (x − t)+ = max{0, x − t}.
+                             0                 if o.w,
+
+   A general linear spline may therefore be written
+                                                                k
+                                                                X
+                                      f (x) = β0 + β1 x +                βj+1 (x − tj )+ .
+                                                                  j=1
+
+
+
+
+                                                       End of notes
+
+
+
+
+                                                              5
+

@@ -1,0 +1,66 @@
+% Widescreen page layout. Coordinates are millimetres from the upper-left.
+\usepackage[paperwidth=320mm,paperheight=180mm,margin=0mm,noheadfoot]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.98]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,xcolor,array,booktabs}
+\usepackage[hidelinks,pdfpagemode=UseNone,pdftitle={Classifying Five Tumor Types from RNA-Seq}]{hyperref}
+\graphicspath{{figures/}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\fboxsep}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\unitlength}{1mm}
+\raggedright
+
+\definecolor{Ink}{HTML}{142437}
+\definecolor{Muted}{HTML}{4F6476}
+\definecolor{Line}{HTML}{D8E3EB}
+\definecolor{Paper}{HTML}{F6F9FB}
+\definecolor{Navy}{HTML}{101F32}
+\definecolor{Mist}{HTML}{D9E6EF}
+\definecolor{Ice}{HTML}{A8E6DB}
+\definecolor{Data}{HTML}{00786E}
+\definecolor{Eval}{HTML}{2452A5}
+\definecolor{Models}{HTML}{6840A0}
+\definecolor{Ensembles}{HTML}{A64323}
+\definecolor{Results}{HTML}{1B6848}
+\colorlet{Accent}{Data}
+
+\newcommand{\Type}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\atp}[4]{\put(#1,-#2){\makebox(0,0)[lt]{\parbox[t]{#3mm}{\vspace{0pt}\raggedright #4}}}}
+\newcommand{\rect}[5]{\put(#1,-#2){\makebox(0,0)[lt]{\color{#5}\rule{#3mm}{#4mm}}}}
+\newenvironment{sheet}{\noindent\begin{picture}(320,179)(0,-179)}{\end{picture}\par\newpage}
+
+\newcounter{talkslide}
+\newcommand{\partinfo}[4]{%
+ \def\PartNumber{#1}\def\PartTitle{#2}\colorlet{Accent}{#3}\def\Presenter{#4}}
+\newcommand{\slide}[2]{%
+ \begin{sheet}
+ \stepcounter{talkslide}
+ \rect{0}{0}{320}{40}{Accent}
+ \rect{0}{40}{320}{.75}{Accent!30!white}
+ \atp{15}{6}{274}{\color{white!84!Accent}\Type{12}{14}\bfseries\MakeUppercase{\PartTitle}}
+ \atp{15}{15}{292}{\color{white}\Type{31}{34}\bfseries #1}
+ #2
+ \rect{15}{162}{290}{.38}{Line}
+ \atp{15}{166}{175}{\color{Muted}\Type{11.5}{13}\Presenter}
+ \atp{214}{166}{57}{\color{Muted}\Type{11.5}{13}Part \PartNumber\ / 5}
+ \atp{270}{166}{35}{\raggedleft\color{Accent}\Type{12}{14}\bfseries\arabic{talkslide}\ / 30}
+ \end{sheet}}
+\newcommand{\coverlabel}[1]{{\color{Ice}\Type{15}{18}\bfseries #1}}
+\newcommand{\bodytext}[1]{{\color{Ink}\Type{20}{25}#1\par}}
+\newcommand{\midtext}[1]{{\color{Ink}\Type{17.5}{22}#1\par}}
+\newcommand{\callout}[1]{{\color{Accent}\Type{20}{24}\bfseries #1\par}}
+\newcommand{\captiontext}[1]{{\color{Muted}\Type{12.5}{15}#1\par}}
+\newcommand{\metric}[2]{{\color{Accent}\Type{43}{45}\bfseries #1\par}\vspace{1.6mm}\midtext{#2}}
+\newcommand{\stackitem}[2]{\callout{#1}\vspace{1.6mm}\midtext{#2}}
+\newcommand{\chart}[4]{\atp{#1}{#2}{#3}{\centering\includegraphics[width=\linewidth]{#4}}}
+\newcommand{\tabletext}{\color{Ink}\Type{16}{20}\renewcommand{\arraystretch}{1.28}\setlength{\tabcolsep}{2.7mm}}
+\newcommand{\tinytable}{\color{Ink}\Type{14.5}{17.7}\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{2.7mm}}
+\newcommand{\code}[1]{{\fontfamily{cmtt}\selectfont #1}}
+\newcommand{\stepbox}[5]{%
+ \rect{#1}{#2}{#3}{46}{Accent!8!white}
+ \atp{\numexpr#1+5\relax}{\numexpr#2+5\relax}{\numexpr#3-10\relax}{\stackitem{#4}{#5}}}
+\newcommand{\scorecell}[1]{\textbf{\color{Accent}#1}}

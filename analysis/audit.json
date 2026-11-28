@@ -1,0 +1,28 @@
+{
+  "samples": 801,
+  "genes": 20531,
+  "classes": {
+    "BRCA": 300,
+    "KIRC": 146,
+    "LUAD": 141,
+    "PRAD": 136,
+    "COAD": 78
+  },
+  "missing_values": 0,
+  "nonfinite_values": 0,
+  "duplicate_samples": 0,
+  "constant_genes_full_descriptive": 267,
+  "range_descriptive": [
+    0.0,
+    20.7788287118
+  ],
+  "non_integer_fraction_descriptive": 0.8577651614309253,
+  "train_samples": 640,
+  "test_samples": 161,
+  "torch_version": "2.8.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cuda_available": false,
+  "nvidia_smi_exit": 9,
+  "nvidia_smi_output": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.",
+  "test_evaluated": false
+}

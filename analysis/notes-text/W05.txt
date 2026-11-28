@@ -1,0 +1,335 @@
+W05                                                                     Statistical Learning -I
+
+
+Lecture 9
+
+Piecewise constant estimate of a regression function where the pieces will be formed adap-
+tively
+
+
+
+
+ Dataset example
+
+                                      X1    X2     Y
+                                      5     7     17.1
+                                       ..    ..     ..
+                                        .     .      .
+
+
+
+
+                                             1
+W05                                                                                   Statistical Learning -I
+
+
+
+
+Questions:
+
+• How to find the best split?
+
+• What is a suitable stopping criterion?
+
+Here at each stage, one should try to find the split such that the observations in each of the newly formed
+sub-regions are more homogeneous compared to the observations in the whole region.
+The heterogeneity of a node can be calculated as the variance of the observations (var of the Y -values)
+belonging to that node.
+
+
+
+
+                                                    2
+W05                                                                                                 Statistical Learning -I
+
+
+
+
+  Heterogeneity (impurity) of the node t
+                                              n                                                 n
+                                          1X                                             1X
+                               i(t) =       (yi − ȳt )2 ,             where ȳt =          yi
+                                          n                                              n
+                                             i=1                                           i=1
+
+  For the left and right child nodes:
+
+                                                    1           X
+                                        i(tL ) =                                (yi − ȳtL )2
+                                                   nL
+                                                        i: obs. belongs to tL
+
+                                                    1           X
+                                        i(tR ) =                                (yi − ȳtR )2
+                                                   nR
+                                                        i: obs. belongs to tR
+
+
+Ideally one should choose the split so that i(tL ) and i(tR ) are much smaller than i(t).
+We define the reduction in impurity
+                                                           nn                   nR       o
+                                                                L
+                                        ∆i(t) = i(t) −              i(tL ) +       i(tR ) .
+                                                               n                 n
+
+Naturally, one would prefer the split for which the reduction is maximum.
+
+  Result: For any split of the node t, ∆i(t) ≥ 0.
+
+
+
+
+                           nS 2 = nL SL2 + nR SR
+                                               2
+                                                 + nL d2L + nR d2R
+                                 = nL SL2 + nR SR
+                                                2
+                                                  + nL (ȳL − ȳ)2 + nR (ȳR − ȳ)2
+
+
+
+                        ni(t) = nL i(tL ) + nR i(tR ) + nL (ȳL − ȳ)2 + nR (ȳR − ȳ)2
+
+                               nn                  nR       o n                 nR
+                                    L                           L
+                      i(t) −            i(tL ) +      i(tR ) =    (ȳL − ȳ)2 +    (ȳR − ȳ)2
+                                n                   n          n                 n
+
+                                                      nL nR
+                                                  ≈         (ȳL − ȳR )2 ≥ 0.
+                                                       n2
+
+
+
+                                                                   3
+W05                                                                                         Statistical Learning -I
+
+
+
+
+If X1 is a continuous r.v., then there are n − 1 many possible splits. We can calculate ∆i(t) for each of
+them and consider the best one.
+(Discrete-valued var or ordinal var can be handled in the same way. There the no. of candidate splits =
+# of distinct values −1.)
+
+
+
+
+If the predictor variable is categorical (suppose it has K categories e1 , e2 , . . . , eK ), then we have
+
+                                                     2K − 2
+                                                       2
+possible candidate splits and one needs to choose the best one.
+After finding the best split based on each of the predictors, we finally chooses the one which gives the
+maximum reduction.
+
+  Advantages
+
+  • It can handle several types of variables.
+
+  • Can be conveniently used for high-dimensional data.
+
+
+• Several splits may be needed to approximate a simple function
+                                             
+                                             1 if aX + bx ≥ c,
+                                                      1     2
+                                     f (x) =
+                                             0 if aX1 + bx2 < c.
+
+
+
+
+                                                        4
+W05                                                                                        Statistical Learning -I
+
+
+
+
+• The regression tree estimate usually does have high variance (a slight change in the data may lead to
+  an altogether different type of tree).
+
+
+When to stop?
+
+• ∆i(t) < ε. We can define threshold ε.
+
+• The no. of obs. in a region (node) is less than a threshold (say 5, or 1% of the training data).
+
+• If i(t) < ε0 , we may not go for further splitting.
+
+
+
+
+  Illustrative example
+
+                 X1 , X2 ∼ U [−1, 1] × U [−1, 1],       Y = f (X1 , X2 ) + ε,   ε ∼ N (0, 0.01)
+                                                       
+                                                       +1 if x x > 0,
+                                                               1 2
+                                        f (x1 , x2 ) =
+                                                       −1 if x1 x2 ≤ 0.
+
+  In this case i(t) ≈ 1, i(tL ) ≈ 1, i(tR ) ≈ 1.
+
+
+
+
+                                                        5
+W05                                                                                Statistical Learning -I
+
+
+Lecture 10
+
+Pruning
+
+After growing a large-sized tree (using an appropriate stopping criterion), we usually do pruning to get
+smaller trees.
+
+
+
+
+Impurity of a tree                                      X
+                                              i(T ) =          pt i(t),
+                                                        t∈T̃
+
+where T̃ denotes the collection of leaf nodes in T , and
+
+                                pt = proportion of observations in the node t.
+
+During pruning, at every stage, we merge two leaf nodes so that the resulting tree will have one leaf
+node less than the previous one.
+We always choose those two nodes whose merging leads to the least increment in the impurity of the
+tree.
+In this way, we get a nested sequence of trees indexed by the no. of leaf nodes
+
+                              TM ≻ TM −1 ≻ TM −2 ≻ · · · ≻ T2 ≻ T1 (no split).
+
+
+  BFOS (1984)
+  Breiman, Friedman, Olshen, Stone (1984) proposed to use cost-complexity & cross-validation to
+  choose one of these models and hence the right-sized tree.
+
+They proposed to use a cost function
+
+                                           Rα (T ) = R(T ) + α|T̃ |,
+
+where
+
+• R(T ) = residual sum of squares,
+
+• |T̃ | = no. of leaf nodes in T ,
+
+• α > 0 is the penalty parameter.
+
+
+
+
+                                                        6
+W05                                                                                     Statistical Learning -I
+
+
+                                       Choice of α       Best model
+                                         (0, α0 )           TM
+                                        (α0 , α1 )         TM −1
+                                        (α1 , α2 )         TM −2
+                                             ..               ..
+                                              .                .
+                                         (αn , ∞)        T1 (no split)
+
+
+
+
+Tk is better than TM if
+
+                                                                    R(Tk ) − R(TM )
+                       R(TM ) + αM > R(Tk ) + αk          ⇒    α>                   .
+                                                                        M −k
+
+
+                                                 R(Tk ) − R(TM )
+                                     α0 = min                    .
+                                           1≤k<M     M −k
+
+This process automatically deletes some of the candidates.
+For each of these intervals, we choose a representative value (usually AM/GM of the upper & lower
+limits).
+One of these representative values is chosen using cross-validation.
+
+
+
+
+                                                     7
+W05                                                                                            Statistical Learning -I
+
+
+Prediction error for α0∗ , α1∗ , . . . , αn∗ is estimated by
+                                           X              X
+                                                                            (yi − ŷi )2
+                                           folds i∈fold that was left out
+
+and the corresponding Rα∗ (T ) is selected.
+
+
+Classification tree (Decision tree)
+
+• We need to choose an appropriate impurity function.
+
+• How to classify a future observation.
+
+
+
+
+If we use the regression tree approach and use the variance as the impurity function, we get
+                                                   nA nB
+                                          i(t) =         = pA pB = p(1 − p).
+                                                    n2
+
+(For binary classification, one can use an indicator variable and follow the regression tree algorithm for
+constructing the tree.)
+A region corresponding to a leaf node t is assigned as a favourable region for class-1 or class-2 depending
+on whether ȳt > 0.5 or ȳt ≤ 0.5.
+
+
+What if there are more than two classes?
+
+                                                                               K
+                                                                               X
+                                      i(t) = ψ(p1 , p2 , . . . , pK ),               pi = 1.
+                                                                               i=1
+
+
+                                                               8
+W05                                                                                      Statistical Learning -I
+
+
+Desirable properties
+
+1. ψ should be symmetric in its arguments:
+
+                                      ψ(p1 , . . . , pK ) = ψ(pπ(1) , . . . , pπ(K) )
+
+  for any permutation π of {1, . . . , K}.
+
+2. ψ should be maximized when pi = 1/K for i = 1, 2, . . . , K.
+
+3. ψ should be minimized when pi = 1 for one i and pj = 0 for the rest.
+
+
+
+
+4. ψ should be such that the reduction in impurity for any split is non-negative.
+
+
+  If ψ(p1 , . . . , pK ) is symmetric in its arguments and it is concave, it will satisfy all four properties
+  mentioned above.
+
+
+
+                                             End of notes for W05
+
+
+
+
+                                                          9
+

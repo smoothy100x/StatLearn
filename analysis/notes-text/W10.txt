@@ -1,0 +1,539 @@
+Statistical Learning -I                                                                                   W10
+
+
+
+
+                       Kernel Discriminant Analysis and
+                          Nearest Neighbor Methods
+                                            Statistical Learning -I
+
+                             Lectures: September 28 & September 30, 2026
+
+
+1     Kernel Discriminant Analysis (KDA)
+
+1.1     Definition
+
+
+                                         δKDA (x) = argmax πi fˆi,hi (x)
+                                                            1≤i≤J
+
+             or     argmax πi fˆih (x),       if a common bandwidth h is used for all classes.
+                     1≤i≤J
+
+
+
+      We have seen that if h → 0 and nhd → ∞ as n → ∞, then for any fixed x,
+                                                           P
+                                                  fˆh (x) −−→ f (x).
+
+   One can show that for such a choice of h, the error rate of the KDA rule converges to the
+Bayes risk.
+  But what about its behavior for fixed sample size as h ↓ 0? (Assume that the
+Gaussian kernel is used for density estimation.)
+
+                                 X11 , X12 , . . . , X1n1        X21 , X22 , . . . , X2n2
+      Here x denotes the query point, and we consider KDA with a very small h.
+
+                                            π1 fˆ1h (x) > π2 fˆ2h (x)       ?
+
+                                   n1                        n2               
+                                1 X   1      x − X1i        1 X   1      x − X2i
+                      =⇒     π1          K             > π2          K
+                                n1    hd        h           n2    hd        h
+                                   i=1                                      i=1
+
+
+1.2     Behavior for very small h: Reduction to 1-NN
+Suppose that X11 is the observation nearest to x, i.e.
+
+                 ∥x − X11 ∥ < ∥x − Xij ∥     for any other choice of i = 1, 2, j = 1, 2, . . . , ni .
+
+      Then
+                    
+             x − Xij
+         K                    1          2
+                h       C e− 2h2 ∥x−Xij ∥
+                                           = e− 2h2 {∥x−Xij ∥ −∥x−X11 ∥ } −→ 0
+                                                 1           2         2
+                     =                                                                       as h → 0.
+                           − 12 ∥x−X11 ∥2
+           
+             x − X11    C e 2h
+         K
+                h
+
+
+                                                             1
+Statistical Learning -I                                                                            W10
+
+
+
+  So, for any fixed sample size, the KDA rule behaves like the 1-NN classifier if we use a
+  very small value of h.
+
+   Rough sketch of the class boundary estimated by KDA with small h (left), compared with
+the corresponding Voronoi diagram (right).
+
+
+
+
+1.3     Behavior for large bandwidth h
+On the other hand, if the priors are unequal (π1 ̸= π2 ), for a large bandwidth h, the KDA rule
+will classify all observations to the class having the larger prior.
+      What if the priors are equal?
+
+                                          Bias fˆh (x) = O(h2 )
+
+1.4     Mean and Variance of the KDE
+                                               n
+                                               1 X − 12 ∥x−X2 i ∥2
+                                  fˆh (x) =            e      h           (KDE)
+                                             nhd
+                                                   i=1
+                                          
+                     ˆ                  1
+                Var fh (x) = O                     (under the assumption that h is small)
+                                       nhd
+                                                                           2
+                                                                            
+                                                            1    1 ∥x−X1 ∥
+                                        E{fˆh (x)} = E d e− 2 h2
+                                                           h
+                             ∥x−x1 ∥2
+             Z                       
+                 1      − 12
+           =          e        h2       f (x1 ) dx1      (true underlying density func. X1 ∼ f )
+                 hd
+                                               1 ∥x − x1 ∥2
+                                    Z                                   
+                                 1                                   −4
+                             = d          1−                  + O(h     )    f (x1 ) dx1
+                                h              2     h2
+                                                         
+               1           1                2         −4
+           = d 1 − 2 E∥x − X1 ∥ + O(h )                          (assume existence of moments)
+              h         2h
+                                                h                                        i
+                   Var fˆh (x) = · · ·           We know that Var fˆh (x) ↓ 0 as h ↑ ∞
+                               
+
+
+
+
+                                                    2
+Statistical Learning -I                                                                         W10
+
+
+1.5     The KDA Rule and the Sign Function βh (x)
+
+                                             (
+                                              1 if π1 fˆ1h (x) > π2 fˆ2h (x)
+                                  δKDA (x) =
+                                              2 o.w.
+
+
+      Now, π1 fˆ1h (x) > π2 fˆ2h (x)
+
+                                       βh (x) = π1 fˆ1h (x) − π2 fˆ2h (x) > 0.
+
+                                                 
+                      If h ↑ ∞,        Var βh (x) −→ 0,          βh (x) − Eβh (x) −→ 0.
+
+1.6     Asymptotic sign of βh (x) for large h
+So, for large h, the KDA rule is determined by the sign of E(βn (x)):
+                                                                
+                               1      x − X11        1      x − X21
+                        E π1 d K                − π2 d K
+                               h          h         h          h
+                                                               
+                                       x − X11             x − X21
+                         ∼ E π1 K                − π2 K
+                                            h                 h
+                                                                
+                                       1             2        −4
+                            π1 1 − 2 E∥x − X11 ∥ + O(h )
+                                      2h
+                                                                 
+                                         1             2       −4
+                           − π2 1 − 2 E∥x − X21 ∥ + O(h )
+                                       2h
+
+                                        1 n                                       o
+                  ≈ (π1 − π2 ) −           π 1 E∥x − X 11 ∥ 2
+                                                              − π 2 E∥x − X 21 ∥2
+                                                                                    + O(h−4 )
+                                       2h2
+
+      • If π1 ̸= π2 , it is positive if π1 > π2 and negative if π1 < π2 .
+
+      • If π1 = π2 , the sign depends on whether E∥x − X11 ∥2 ≷ E∥x − X21 ∥2 .
+
+           – If E∥x − X11 ∥2 > E∥x − X21 ∥2 , it turns out to be negative.
+           – If E∥x − X11 ∥2 < E∥x − X21 ∥2 , it turns out to be positive.
+
+      where X11 ∼ f1 and X21 ∼ f2 , with µ: mean vector and dispersion matrix defined below.
+
+1.7     Explicit computation via mean vector and dispersion matrix
+Suppose that µi and Σi are the mean vector and dispersion matrix of the i-th class (i = 1, 2).
+
+
+                                  E∥x − X11 ∥2 = ∥x − µ1 ∥2 + trace(Σ1 )
+
+      Derivation:
+
+                   E∥x − X11 ∥2 = E(x − X11 )′ (x − X11 ) = E tr(x − X11 )′ (x − X11 )
+
+                                = E tr(X11 − x)(X11 − x)′             X11 |{z}
+                                                                           x
+                                                                      |{z}
+                                                                       rv        fix
+
+                                           = tr E(X11 − x)(X11 − x)′
+
+                                                         3
+Statistical Learning -I                                                                            W10
+
+               h                                                                          i
+           = tr E(X11 − µ1 )(X11 − µ1 )′ + E(x − µ1 )(x − µ1 )′ − 2E(X11 − µ1 )(x − µ1 )′
+
+      Side computation:
+                                   X11 − x = (X11 − µ1 ) − (x − µ1 )
+     (X11 − x)(X11 − x) = (X11 − µ1 )(X11 − µ1 )′ + (x − µ1 )(x − µ1 )′ − 2(X11 − µ1 )(x − µ1 )′
+                          ′
+
+
+
+                              = tr{Σ1 + ∥x − µ1 ∥2 } = ∥x − µ1 ∥2 + tr(Σ1 )
+      Hence:
+
+            E∥x − X11 ∥2 = ∥x − µ1 ∥2 + tr(Σ1 ),        E∥x − X21 ∥2 = ∥x − µ2 ∥2 + tr(Σ2 )
+
+    So the sign of βh (x) turns out to be the same as that of
+                             n                                           o
+                              ∥x − µ2 ∥2 + tr(Σ2 ) − ∥x − µ1 ∥2 − tr(Σ1 )
+
+
+1.8     KDA reduces to a linear classifier
+
+    So, for the KDA classifier,
+         n                        o n                 o
+           ∥x − µ2 ∥2 − ∥x − µ1 ∥2 + tr(Σ2 ) − tr(Σ1 ) is positive =⇒ classify to class 1.
+
+
+      Clearly, this is a linear classifier. If Σ1 = Σ2 , it will classify an observation x to class 1 if
+
+                                        ∥x − µ2 ∥2 > ∥x − µ1 ∥2 .
+
+
+                                                              µ1
+
+
+
+
+                                           µ2
+
+
+               Figure 1: Linear separating boundary between µ1 and µ2 when Σ1 = Σ2 .
+
+2     Nearest Neighbor Density Estimation
+
+2.1     Classification using nearest neighbor density estimates
+
+
+                                          π1 fˆ1 (x) ≷ π2 fˆ2 (x)
+
+
+
+
+                                                    4
+Statistical Learning -I                                                                       W10
+
+
+
+
+                                          Br (x)
+                                    x
+                                                       f : underlying density function
+                                                                     iid
+                                                       X1 , . . . , Xn ∼ f
+                                        X2
+
+
+Figure 2: Scatter of i.i.d. observations with ball Br (x) used for nearest-neighbor density esti-
+mation.
+
+2.2     Motivating the estimator
+                          ∀ε > 0 ∃δ s.t. if ∥x − x∗ ∥ < δ, |f (x) − f (x∗ )| < ε.
+      If f is assumed to be nearly constant on Br (x), then
+                             Z                      Z
+                P (Br (x)) =       f (y) dy ≈ f (x)         1 dy = f (x) · Vol(Br (x))
+                             y∈Br (x)                        y∈Br (x)
+
+      If K out of n observations lie in Br (x), then K/n can serve as an estimate of P (Br (x)).
+
+  This leads to an estimate of the density function f , given by
+
+                                                           K/n
+                                             fˆ(x) =
+                                                        Vol(Br (x))
+
+
+                                                        n−K
+
+                                         •
+                                         K
+
+                                                             K.
+                                                               Vol(Br (x))
+                                                             n
+
+                      Figure 3: K observations out of n inside the ball Br (x).
+
+2.3     Loftsgaarden & Quesenberry (1955) estimator
+Nearest neighbor density estimation (Loftsgaarden & Quesenberry, 1955).
+  If K out of n observations are made in Br (x), then we can use
+
+                                       K/n
+                          fˆ(x) =                        : r is fixed; K is random.
+                                    Vol(Br (x))
+
+
+
+
+                                                         5
+Statistical Learning -I                                                                       W10
+
+
+                                                             X2
+                                                             ∗
+                                                                      X6
+                                                                 X3   ∗
+                                                    ∗ × ∗
+                                                       x Br (x)
+                                            ∗
+                                                       r
+                                                ∗        ∗
+                                                        X5
+
+
+                               Figure 4: Points X1 , . . . , X6 and ball Br (x).
+
+   Loftsgaarden & Quesenberry suggested considering the smallest neighborhood (ball)
+that contains K neighbors of x.
+
+
+                  K/n
+  fˆK (x) =               ,       where rK is the distance between x and its K-th nearest neighbor.
+              Vol BrK (x)
+
+      Smallest ball containing K nearest neighbors of x.
+
+
+
+
+2.4     Choice of K
+How to choose the value of K?
+
+                                                              K
+  Result: If f is continuous, then if K → ∞ and                 → 0 as n → ∞,
+                                                              n
+                                                         P
+                                                fˆK (x) −−→ f (x).
+
+   In practice, we can select the value of K by using the likelihood cross-validation (CV)
+method, where we maximize the pseudo-likelihood
+                                       Yn
+                                          fˆK,−i (Xi )
+                                                 i=1
+
+   where fˆK,−i is the density estimate constructed based on (n − 1) observations, leaving Xi
+out of the training data (i = 1, . . . , n).
+
+                K/n
+fˆK (x) =               ,       where rK is the distance between x and its K-th nearest neighbor.
+            Vol BrK (x)
+
+                                                        6
+Statistical Learning -I                                                                                         W10
+
+
+2.5    A boundary issue – one-dimensional illustration
+One-dimensional illustration: K neighbors of x.
+
+
+
+
+                                                        K/n
+                                  fˆK (x) =                       ,               x ≥ Xn
+                                                  2 |x − Xn−K+1 |
+
+                                                       K/n ∞
+                  Z +∞                    Z ∞               Z
+                                                                      1
+                          fˆK (x) dx ≥    ˆ
+                                          fK (x) dx =                         dx
+                    −∞                 Xn               2    Xn |x − Xn−K+1 |
+
+                                    K/n ∞ 1
+                                       Z
+                                  =           dy     for some a > 0.
+                                     2  a   y
+                                               = ∞.
+
+                                          ×                                  ×
+                                          ×                                      ×
+                                                              ∗
+                                      ×                    K1 out of n1       ×
+                                                                          r2 out of n2
+
+
+       Figure 5: Illustration of the ball containing K1 class-1 and K2 class-2 observations.
+
+
+                                              n1   K1 /n1   n2   K2 /n2
+         π1 f1 (x) ≷ π2 f2 (x)    =⇒             ·        ≷    ·                             ⇐⇒       K1 ≷ K2
+                                              n Vol(Ball)   n Vol(Ball)
+
+    We can use the distance between x and its K-th neighbor in the sample as the radius of the
+ball.
+
+3     K-Nearest Neighbor Classification
+
+In that case, the classifier looks at the K nearest neighbors of x and assigns the observation to
+the class which has the maximum number of representatives in the set of K neighbors.
+
+    This classifier is known as the K-Nearest Neighbor Classifier.
+
+
+
+                              ×                           K1 out of n1 many ◦’s are inside the ball
+                                              ◦                   ×
+                                      ◦
+                          ×                           ◦
+                                          ∗                           ×
+                                  ◦
+                     ×                            ◦
+                                          ◦                       ×
+                                                      ×
+                                                          K2 out of n2 ×’s are inside the ball
+
+
+      Figure 6: K-NN classification: counting representatives of each class within the ball.
+
+                                                                  7
+Statistical Learning -I                                                                       W10
+
+
+
+                                                           π1 f1 (x)
+                                P (class 1 | x) =
+                                                    π1 f1 (x) + π2 f2 (x)
+                                n1 K1      1
+                                  ·    ·
+                                n n1 Vol(Ball)              K1
+                      ≈                                 =
+                        n1 K1     1      n2 K2    1       K1 + K2
+                          ·   ·        +   ·   ·
+                        n n1 Vol(Ball)   n n2 Vol(Ball)
+
+   So, this classifier basically classifies an observation to the class for which the estimated
+posterior probability is maximum.
+
+    For K-nearest neighbor classification, K is usually chosen by cross-validation.
+
+
+    Result: If the underlying class densities are continuous, and
+
+      (i) K → ∞, and
+             K
+      (ii)     → 0 as n → ∞,
+             n
+    then the error rate/misclassification probability of the K-nearest neighbor classifier con-
+    verges in probability to the Bayes risk (i.e., the misclassification probability of the Bayes
+    classifier).
+
+
+4     High-Dimensional Behavior of the 1-NN Classifier
+
+4.1      Setup
+Now, consider a binary classification problem.
+
+                             Class-1: Nd (0, σ12 I),    X11 , . . . , X1n1
+                                                  
+                                          µ
+                                      µ           
+                                        2 
+                          Class-2: Nd  .  , σ2 I  ,     X21 , . . . , X2n2
+                                       ..         
+                                            µ
+
+
+
+
+      How will the 1-NN classifier work in this case when d is large?
+
+                                                    8
+Statistical Learning -I                                                                                         W10
+
+
+4.2  Scaled squared distances
+                (1)    (1) 2     (2)      (2) 2            (d)      (d) 2
+ ∥X1 − X2 ∥2   X1 − X2        + X1 − X2           + · · · + X1 − X2
+             =                                                               −→ 2σ12                       as d → ∞
+     d                                    d
+   where
+                    X1 , X2 ∼ Nd (0, σ12 I),      Y1 , Y2 ∼ Nd (µ1, σ22 I).
+
+                  (1)                         (1)                           (1)     (1)
+                X1      ∼ N (0, σ12 ),      X2    ∼ N (0, σ12 ),    X1 − X2               ∼ N (0, 2σ12 )
+                                                  (1)      (1) 2
+                                                              
+                                                 X1 − X2
+                                                                 ∼ χ21
+                                                      2σ12
+
+                                            ∥Y1 − Y2 ∥2
+                                                        −→ 2σ22
+                                                d
+                                  ∥X1 − Y1 ∥
+                                             −→ σ12 + σ22 + µ2               (check)
+                                      d
+
+
+                     Scaled sq. distribution                  Z ∼ N (0, σ12 I)      Z ∼ N (µ, σ22 I)
+
+                Sq. dist from obs. in Class 1                        2σ12            σ12 + σ22 + µ2
+
+                Sq. dist from obs. in Class 2                 σ12 + σ22 + µ2                 2σ22
+
+            Table 1: Limiting scaled squared distances in the high-dimensional regime.
+
+
+                                         ∥Z − XY ∥2 /d < ∥Z − X21 ∥2 /d
+
+4.3     Condition for correct classification
+For correct classification of an observation from Class 1, we need:
+
+                                 2σ12 < σ12 + σ22 + µ2        =⇒     σ12 − σ22 < µ2
+
+      For correct classification of an observation from Class 2, we need:
+
+                                                    σ22 − σ12 < µ2
+
+  So, eventually we need
+                                                  µ̃2 > σ12 − σ22
+
+
+4.4     General limiting quantities
+For general parameters (µ1 , Σ1 ) and (µ2 , Σ2 ), define:
+
+                            ∥µ1 − µ2 ∥2                       tr(Σ1 )                         tr(Σ2 )
+                µ̃2 = lim               ,           σ̃12 = lim        ,           σ̃22 = lim
+                        d→∞     d                         d→∞    d                        d→∞    d
+
+
+
+
+                                                          9
+
